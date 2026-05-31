@@ -1,0 +1,10 @@
+{
+  "name": "jiushi 3",
+  "description": "A premium design showcase of product waterfall cards featuring iOS circular curvature, touch-scale feedback, and copyable templates for Vue 3 + Ionic and React.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
