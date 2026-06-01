@@ -24,7 +24,7 @@ There are no tests configured. `npm run clean` uses POSIX `rm -rf`; on Windows u
 
 ### Navigation model (important — don't replace it casually)
 
-[src/App.tsx](src/App.tsx) is the single root component and owns essentially all global state. It implements a **hand-rolled iOS-style nav stack** for the Home tab using `framer-motion`'s `AnimatePresence`:
+[src/App.tsx](src/App.tsx) is the single root component and owns essentially all global state. It implements a **hand-rolled iOS-style nav stack** for the Home tab using `AnimatePresence` from `motion/react` (the rebranded framer-motion v12 — import from `motion/react`, not `framer-motion`):
 
 - `activeTab: 'home' | 'member' | 'wallet' | 'profile'` — bottom tab bar. Member / Wallet / Profile tabs are rendered inline inside `App.tsx` itself (each is a large block of JSX), **not** as separate component files.
 - `navHistory: { name: 'feed' | 'details' | 'booking' | 'paid', event?, bookingDetails? }[]` — stack used only by the Home tab. `App.tsx` passes a synthetic `nav={{ push, pop, reset }}` prop to each screen; child screens never own routing state. To add a screen, extend the `name` union, add an `AnimatePresence` entry with the same `initial: { x: '100%' }` / `exit: { x: '100%' }` slide pattern, and `push` it from the previous screen's `nav.push`.

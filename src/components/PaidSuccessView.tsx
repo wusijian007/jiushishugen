@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { TicketEvent } from '../types';
 import { PageTitleHeader } from './PageTitleHeader';
+import type { CbestBottomTabKey } from './CbestBottomTabs.types';
+import { CbestBottomTabsV5 } from './CbestBottomTabsV5';
 import huodongBannerPng from '../resources/huodongbanner.png';
 import lingquPng from '../resources/lingqu.png';
 import lingquChenggongPng from '../resources/lingquchengggong.png';
@@ -8,9 +10,6 @@ import baoPng from '../resources/bao.png';
 import xmxqPng from '../resources/xmxq.png';
 import imlPng from '../resources/iml.png';
 import ibailianHomePng from '../resources/ibailian.png';
-import huodongActiveSvg from '../resources/huodong01.svg';
-import quanbaoActiveSvg from '../resources/quanbao01.svg';
-import wodeActiveSvg from '../resources/wode01.svg';
 import profileIdentityPng from '../resources/0-001.png';
 import shimingrenzhengSvg from '../resources/shimingrenzheng.svg';
 import quanyihexiaoSvg from '../resources/quanyihexiao.svg';
@@ -33,58 +32,6 @@ import {
   Search,
   Navigation
 } from 'lucide-react';
-
-const HuodongIcon: React.FC<{ active: boolean }> = ({ active }) => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[20px] h-[20px] transition-all duration-305">
-    <defs>
-      <linearGradient id="huodongGrad" x1="0" y1="0.5" x2="1" y2="0.5" gradientTransform="rotate(264.38 .5 .5)">
-        <stop offset="0%" stopColor="#84F6FF" />
-        <stop offset="48.79%" stopColor="#D24CFF" />
-        <stop offset="100%" stopColor="#FE9E30" />
-      </linearGradient>
-    </defs>
-    <path d="M6.55159 6.76172C6.90104 6.78321 7.21102 6.59379 7.46273 6.36719C8.10081 5.79286 10.167 2.36592 10.2078 1.54785C10.2283 1.13725 10.0965 0.740675 9.81331 0.439453C9.50193 0.108328 9.15667 0.0172783 8.72054 0C8.1673 0.0142921 7.5775 0.249231 7.31917 0.75C6.6817 1.98568 5.89756 3.14053 5.21468 4.34473C4.5695 5.48255 5.24055 6.56016 6.49593 6.75684C6.51446 6.7586 6.53303 6.76059 6.55159 6.76172Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-    <path d="M12.4803 6.13477C13.0547 6.17997 13.8952 6.13619 14.5008 6.14062C15.3249 6.12271 16.1723 6.19731 16.991 6.09863C17.635 6.02097 18.1955 5.40051 18.2694 4.77246C18.3145 4.3729 18.1955 3.97163 17.9403 3.66113C17.6199 3.26401 17.268 3.10994 16.7782 3.05273C16.7652 3.05113 16.7521 3.05004 16.7391 3.04883C16.2104 3.00013 12.6355 2.98936 12.1678 3.08398C11.887 3.14026 11.6251 3.26672 11.4051 3.4502C10.4222 4.27767 10.9623 5.97912 12.2254 6.11523C12.3097 6.1243 12.3957 6.12961 12.4803 6.13477Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-    <path d="M3.34163 12.1045C3.75872 12.1624 4.18604 12.0503 4.52327 11.8096C5.87876 10.8419 4.60478 9.25375 4.0389 8.25098C3.55121 7.38669 3.22003 6.52417 2.57796 5.77051C2.35901 5.51372 2.0921 5.43048 1.78402 5.37207C1.46996 5.33127 1.19029 5.34737 0.895344 5.47266C0.527598 5.63216 0.237916 5.931 0.0896804 6.30371C-0.259693 7.18869 0.493767 8.2453 0.942219 8.9834C1.62474 10.1068 2.0499 11.597 3.34163 12.1045Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-    <path d="M9.90706 13C10.1985 13.0029 10.329 12.8823 10.4969 12.6494C10.8019 12.2264 10.9903 11.7544 11.3485 11.3662C11.7787 10.8897 12.621 10.8604 12.8358 10.1816C13.013 9.62137 12.2641 9.27444 11.8787 9.04688C11.7107 8.94766 11.5791 8.8618 11.4227 8.74316C10.9068 8.35195 10.7305 7.30876 10.0828 7.11035C9.84919 7.11684 9.77853 7.13658 9.56234 7.20215C9.16691 7.60532 9.14441 8.19502 8.76449 8.58789C8.36077 9.00508 7.17184 9.34487 7.01741 9.92676C6.86152 10.5148 7.81364 10.8676 8.20492 11.0986C8.36762 11.1954 8.51712 11.3133 8.64925 11.4492C9.15523 11.9756 9.14098 12.8055 9.90706 13Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-    <path d="M18.0701 14.5439C19.4206 14.634 20.433 13.8124 19.8153 12.4336C19.5775 11.9032 19.2456 11.3537 18.9422 10.8564C18.3177 9.83281 17.9394 8.42879 16.7498 7.94238C16.3759 7.84288 16.1965 7.85614 15.8455 8.00586C14.7707 8.46442 14.5791 9.30326 15.119 10.2861C15.5488 11.0687 15.9939 11.8534 16.4012 12.6494C16.6459 13.1191 16.9251 13.6154 17.2576 14.0244C17.4725 14.2885 17.7535 14.4377 18.0701 14.5439Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-    <path d="M11.0018 19.9961C12.3068 20.0422 12.4634 19.6234 13.0311 18.5518C13.6591 17.3664 14.511 16.3296 14.9793 15.0596C15.2669 14.2795 14.5535 13.5131 13.8553 13.2939C13.5206 13.2027 13.1284 13.1979 12.8299 13.3936C12.5234 13.5946 12.2395 13.8834 12.0291 14.1826C11.5612 14.8526 11.1966 15.6042 10.7879 16.3096C10.3666 17.0415 etc L7" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-    <path d="M5.0389 16.9697C5.71221 16.9796 7.47839 17.0065 8.04964 16.8291C8.27889 16.7562 8.48744 16.6297 8.65902 16.4609C9.25629 15.8826 9.3033 14.8963 8.70687 14.3223C8.06899 13.7088 6.66972 13.8648 5.82991 13.873C4.9067 13.8855 4.02001 13.8297 3.07991 13.8975C1.77947 13.9538 1.28626 15.5452 2.12874 16.4336C2.73606 17.074 4.20257 16.9561 5.0389 16.9697Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
-  </svg>
-);
-
-const QuanbaoSvgIcon: React.FC<{ active: boolean }> = ({ active }) => (
-  <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[20px] h-[17px] transition-all duration-305">
-    <defs>
-      <linearGradient id="quanbaoGrad" x1="0" y1="0.5" x2="1" y2="0.5" gradientTransform="rotate(264.38 .5 .5)">
-        <stop offset="0%" stopColor="#84F6FF" />
-        <stop offset="48.79%" stopColor="#D24CFF" />
-        <stop offset="100%" stopColor="#FE9E30" />
-      </linearGradient>
-    </defs>
-    <path fillRule="evenodd" clipRule="evenodd" d="M14.4268 5C15.2963 5.00005 15.9998 5.68088 16 6.52246V8.81934C16 9.37344 15.532 9.82227 14.9639 9.82227H14.4053C13.7323 9.82227 13.1856 10.3506 13.1855 11.002C13.1855 11.6533 13.7322 12.1826 14.4053 12.1826H14.96C15.5324 12.1827 15.996 12.6348 15.9961 13.1846V15.4727C15.9917 16.3186 15.2877 17 14.418 17H1.57812C0.708512 17 0.00405894 16.3191 0.00390625 15.4775V13.168C0.00390625 12.6139 0.47194 12.1651 1.04004 12.165H1.52539C2.19821 12.165 2.74875 11.6326 2.74902 10.9814C2.74902 10.3301 2.19837 9.79694 1.52539 9.79688H1.03613C0.756583 9.79688 0.498384 9.69112 0.301758 9.50098C0.105198 9.31074 0.00011455 9.05667 0 8.78613L0.00878906 6.51465C0.0131594 5.67716 0.716717 5.00003 1.58203 5H14.4268ZM5.51074 12.0693C5.22249 12.0696 4.98633 12.2981 4.98633 12.5771C4.9865 12.856 5.22259 13.0838 5.51074 13.084H10.6377C10.926 13.084 11.1619 12.8562 11.1621 12.5771C11.1621 12.298 10.9261 12.0694 10.6377 12.0693H5.51074ZM5.53809 8.84863C5.24971 8.84872 5.01367 9.07733 5.01367 9.35645C5.01391 9.63537 5.24986 9.8632 5.53809 9.86328H10.6602C10.9528 9.86328 11.1892 9.63542 11.1895 9.35645C11.1895 9.07738 10.9533 8.8488 10.665 8.84863H5.53809Z" fill={active ? "url(#quanbaoGrad)" : "#C8C8C8"} />
-    <path d="M17.3317 0.0085734C18.1734 -0.108408 17.9926 1.00211 18.5586 1.48793C18.9451 1.81977 19.3853 1.85344 19.7216 2.09639C20.5299 2.68894 19.3659 3.15203 18.9105 3.29753C18.1557 3.53864 18.1234 4.87697 17.6179 4.99287C17.0399 5.06543 16.9773 4.57052 16.7994 4.14102C16.4475 3.29184 15.9904 3.28616 15.2432 2.93384C14.9251 2.78381 14.9011 2.26142 15.2784 2.07038C15.6466 1.88415 16.0755 1.76769 16.3947 1.50419C16.8262 1.15727 16.8887 0.244406 17.3317 0.0085734Z" fill={active ? "url(#quanbaoGrad)" : "#C8C8C8"} />
-    <path d="M18.9327 6.00343C19.2694 5.95664 19.197 6.40084 19.4234 6.59517C19.5781 6.72791 19.7541 6.74138 19.8887 6.83856C20.212 7.07558 19.7464 7.26081 19.5642 7.31901C19.2623 7.41546 19.2493 7.95079 19.0472 7.99715C18.816 8.02617 18.7909 7.82821 18.7198 7.65641C18.579 7.31673 18.3962 7.31447 18.0973 7.17354C17.97 7.11352 17.9604 6.90457 18.1113 6.82815C18.2586 6.75366 18.4302 6.70708 18.5579 6.60167C18.7305 6.46291 18.7555 6.09776 18.9327 6.00343Z" fill={active ? "url(#quanbaoGrad)" : "#C8C8C8"} />
-    <path d="M12.9327 2.00343C13.2694 1.95664 13.197 2.40084 13.4234 2.59517C13.5781 2.72791 13.7541 2.74138 13.8887 2.83856C14.212 3.07558 13.7464 3.26081 13.5642 3.31901C13.2623 3.41546 13.2493 3.95079 13.0472 3.99715C12.816 4.02617 12.7909 3.82821 12.7198 3.65641C12.579 3.31673 12.3962 3.31446 12.0973 3.17354C11.97 3.11352 11.9604 2.90457 12.1113 2.82815C12.2586 2.75366 12.4302 2.70708 12.5579 2.60167C12.7305 2.46291 12.7555 2.09776 12.9327 2.00343Z" fill={active ? "url(#quanbaoGrad)" : "#C8C8C8"} />
-  </svg>
-);
-
-const WodeSvgIcon: React.FC<{ active: boolean }> = ({ active }) => (
-  <svg width="17" height="19" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[17px] h-[19px] transition-all duration-305">
-    <defs>
-      <linearGradient id="wodeGrad" x1="0" y1="0.5" x2="1" y2="0.5" gradientTransform="rotate(264.38 .5 .5)">
-        <stop offset="0%" stopColor="#84F6FF" />
-        <stop offset="48.79%" stopColor="#D24CFF" />
-        <stop offset="100%" stopColor="#FE9E30" />
-      </linearGradient>
-    </defs>
-    <path d="M3.24534 12.5816C3.853 12.5426 4.18346 12.7302 4.76141 12.8814C5.18893 12.9933 5.60135 13.0745 6.04502 13.0878C6.63958 13.1028 7.23289 13.0257 7.80404 12.8593C8.16068 12.7573 8.57436 12.6039 8.93998 12.5819C9.70841 12.5357 10.6752 12.9783 11.2196 13.5113C13.1736 15.4249 12.8285 18.8245 9.64953 18.9844C9.37984 19.0113 8.78186 18.9954 8.48752 18.9948L6.28328 18.9889L4.12343 18.9898C3.60037 18.9914 3.02939 19.0125 2.51207 18.9474C-1.62004 18.4266 -0.139915 12.9684 3.24534 12.5816Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
-    <path d="M5.73051 3.8173C7.89064 3.53387 9.86951 5.06365 10.1456 7.23037C10.4216 9.39709 8.88988 11.3765 6.72808 11.6467C4.57557 11.9157 2.61172 10.388 2.33684 8.23059C2.06198 6.07318 3.57969 4.09948 5.73051 3.8173Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
-    <path d="M14.3852 0.00801389C14.5489 -0.0177457 14.6053 0.0211926 14.7535 0.0876616C14.9327 0.480657 15.0255 0.920847 15.1902 1.31134C15.4093 1.78097 15.9719 1.99408 16.4317 2.14682C16.5994 2.19096 16.9288 2.23112 16.9899 2.43636C17.0966 2.79516 16.3294 2.98422 16.1423 3.04024C15.4151 3.25791 15.1421 3.62646 14.9584 4.34159C14.9192 4.49426 14.8458 4.7461 14.7711 4.89779C14.7107 4.93449 14.6199 4.97569 14.5542 5.00782C14.0889 5.07988 14.119 4.42553 13.98 4.12596C13.8748 3.89914 13.7847 3.66429 13.6256 3.46523C13.2395 2.9821 12.4834 3.0698 12.059 2.66799C12.0028 2.61247 11.9921 2.50495 12.0048 2.42362C12.189 2.15078 13.1348 2.08081 13.5114 1.69377C13.8607 1.37435 13.9953 0.94939 14.1161 0.505473C14.1702 0.30648 14.2031 0.133937 14.3852 0.00801389Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
-    <path d="M12.0773 6.73953C13.4846 6.66246 14.6175 8.14529 14.2943 9.48712C14.1404 10.1469 13.7282 10.7169 13.1506 11.0686C12.7027 11.2947 12.0592 11.4217 11.5906 11.2005C11.3774 11.0999 11.2797 10.9791 11.1309 10.806C11.1625 10.7368 11.2035 10.664 11.2405 10.5971C11.7121 9.74306 12.0242 8.70199 11.9932 7.721C11.9838 7.42423 11.9243 7.11538 11.8802 6.81618C11.9392 6.75009 11.9745 6.76204 12.0773 6.73953Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
-    <path d="M13.7222 12.1142C14.0811 12.1531 14.2568 12.1663 14.5942 12.3112C15.7071 12.7895 16.2111 14.1963 15.6994 15.2858C15.4753 15.7631 15.0785 15.9329 14.6036 16.0965C14.3646 16.144 14.2281 16.1496 13.9825 16.16C13.9494 15.9002 13.9427 15.6233 13.8985 15.3608C13.7336 14.3816 13.254 13.1037 12.4258 12.5011C13.0058 12.3858 13.1792 12.3481 13.7222 12.1142 Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
-  </svg>
-);
 
 const AuthConnectionIllustration: React.FC = () => (
   <svg
@@ -372,7 +319,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   const [benefitClaimed, setBenefitClaimed] = useState(false);
   const [pendingBenefitClaim, setPendingBenefitClaim] = useState(false);
   const [showCSModal, setShowCSModal] = useState(false);
-  const [activeSubTab, setActiveSubTab] = useState<'huodong' | 'quanbao' | 'wode'>('huodong');
+  const [activeSubTab, setActiveSubTab] = useState<CbestBottomTabKey>('huodong');
 
   // Stage state for SMS authorization flow
   const [stage, setStage] = useState<'details' | 'authorize' | 'benefits'>('details');
@@ -694,7 +641,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               setShowBailianOpenModal(false);
               setShowBailianLogin(true);
             }}
-            className="h-[50px] text-[16px] font-medium text-[#007AFF] active:bg-blue-50 transition-colors cursor-pointer"
+            className="h-[50px] text-[16px] font-medium text-[#E54555] active:bg-rose-50 transition-colors cursor-pointer"
           >
             允许
           </button>
@@ -741,7 +688,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               setShowBailianHome(true);
               setShowBailianGrantModal(true);
             }}
-            className="w-full h-[48px] rounded-[4px] bg-[#28C66F] text-white text-[17px] font-semibold tracking-wide shadow-[0_5px_12px_rgba(40,198,111,0.14)] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full h-[48px] rounded-[4px] bg-[#28C66F] text-white text-[15px] font-normal tracking-wide shadow-[0_5px_12px_rgba(40,198,111,0.14)] active:scale-[0.99] transition-all cursor-pointer"
           >
             手机号快捷登录
           </button>
@@ -751,7 +698,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               setLocalToast('请使用手机号快捷登录继续');
               setTimeout(() => setLocalToast(null), 2500);
             }}
-            className="w-full h-[48px] rounded-[4px] border border-neutral-200 bg-[#F0F0F0] text-[#8A8A8A] text-[17px] font-semibold tracking-wide active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full h-[48px] rounded-[4px] border border-neutral-200 bg-[#F0F0F0] text-[#8A8A8A] text-[15px] font-normal tracking-wide active:scale-[0.99] transition-all cursor-pointer"
           >
             其他手机号码登录
           </button>
@@ -834,14 +781,14 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowBailianGrantModal(false)}
-                className="flex-1 h-[42px] rounded-full bg-[#F0F0F0] text-[15px] font-semibold text-neutral-700 active:scale-[0.98] transition-all cursor-pointer"
+                className="flex-1 h-[42px] rounded-full bg-[#F0F0F0] text-[13px] font-normal text-neutral-700 active:scale-[0.98] transition-all cursor-pointer"
               >
                 取消
               </button>
               <button
                 type="button"
                 onClick={() => setShowBailianGrantModal(false)}
-                className="flex-1 h-[42px] rounded-full bg-[#E54555] text-[15px] font-semibold text-white shadow-[0_5px_12px_rgba(229,69,85,0.18)] active:scale-[0.98] transition-all cursor-pointer"
+                className="flex-1 h-[42px] rounded-full bg-[#E54555] text-[13px] font-normal text-white shadow-[0_5px_12px_rgba(229,69,85,0.18)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 去使用
               </button>
@@ -1157,7 +1104,12 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         ) : activeSubTab === 'quanbao' ? (
           <div className="flex-1 overflow-y-auto scrollbar-none flex flex-col bg-[#FAF7F7] relative">
             {/* Header representing User Coupon package view */}
-            <PageTitleHeader title="我的券包" showBack={false} className="z-10" />
+            <PageTitleHeader
+              title="我的券包"
+              onBack={() => setActiveSubTab('huodong')}
+              showBack
+              className="z-10"
+            />
 
             {/* 1. Dynamic active Search bar */}
             <div className="bg-white px-4 pt-1.5 pb-2 shrink-0 flex items-center">
@@ -1455,7 +1407,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             {/* 1. Primary transparent header block to allow gradient transition to shine through */}
             <PageTitleHeader
               title="我的"
-              showBack={false}
+              onBack={() => setActiveSubTab('huodong')}
+              showBack
               tone="dark"
               sticky={false}
               border={false}
@@ -1583,77 +1536,12 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           </div>
         )}
 
-        {/* Bottom glassmorphism blur panel protecting tab bar content from scrolling list text clash */}
-        <div className="absolute bottom-0 inset-x-0 h-[108px] bg-[#FBECEC]/25 backdrop-blur-[7px] border-t border-rose-200/10 pointer-events-none z-30" />
-
-        {/* Floating bottom tabs component exactly modeled on user layout */}
-        <div className="absolute bottom-6 inset-x-0 mx-auto w-[88%] max-w-[340px] bg-white rounded-full py-2 px-4 shadow-[0_8px_32px_rgba(229,69,85,0.1)] border border-rose-100/50 flex justify-around items-center z-40 transition-all duration-300">
-          {/* Tap Option 1: 活动 (Active stage) */}
-          <button 
-            type="button"
-            onClick={() => {
-              setActiveSubTab('huodong');
-            }}
-            className="flex flex-col items-center gap-1 cursor-pointer select-none py-1 group active:scale-95 transition-transform"
-          >
-            <div className="relative">
-              {activeSubTab === 'huodong' ? (
-                <img src={huodongActiveSvg} alt="活动" className="w-[20px] h-[20px] object-contain" />
-              ) : (
-                <HuodongIcon active={false} />
-              )}
-            </div>
-            <span className={`text-[10px] tracking-wider transition-all duration-200 ${
-              activeSubTab === 'huodong' ? 'text-black/85 font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
-            }`}>
-              活动
-            </span>
-          </button>
-
-          {/* Tap Option 2: 券包 */}
-          <button 
-            type="button"
-            onClick={() => {
-              setActiveSubTab('quanbao');
-            }}
-            className="flex flex-col items-center gap-1 cursor-pointer select-none py-1 group active:scale-95 transition-transform"
-          >
-            <div className="relative">
-              {activeSubTab === 'quanbao' ? (
-                <img src={quanbaoActiveSvg} alt="券包" className="w-[20px] h-[17px] object-contain" />
-              ) : (
-                <QuanbaoSvgIcon active={false} />
-              )}
-            </div>
-            <span className={`text-[10px] tracking-wider transition-all duration-200 ${
-              activeSubTab === 'quanbao' ? 'text-black/85 font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
-            }`}>
-              券包
-            </span>
-          </button>
-
-          {/* Tap Option 3: 我的 */}
-          <button 
-            type="button"
-            onClick={() => {
-              setActiveSubTab('wode');
-            }}
-            className="flex flex-col items-center gap-1 cursor-pointer select-none py-1 group active:scale-95 transition-transform"
-          >
-            <div className="relative">
-              {activeSubTab === 'wode' ? (
-                <img src={wodeActiveSvg} alt="我的" className="w-[17px] h-[19px] object-contain" />
-              ) : (
-                <WodeSvgIcon active={false} />
-              )}
-            </div>
-            <span className={`text-[10px] tracking-wider transition-all duration-205 ${
-              activeSubTab === 'wode' ? 'text-black/85 font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
-            }`}>
-              我的
-            </span>
-          </button>
-        </div>
+        {activeSubTab === 'huodong' && (
+          <CbestBottomTabsV5
+            activeTab={activeSubTab}
+            onTabChange={setActiveSubTab}
+          />
+        )}
 
         {/* PROFILE SECONDARY SUB-PAGES (二级页面) */}
         {profileModalType && (
