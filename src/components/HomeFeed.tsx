@@ -184,8 +184,8 @@ export const HomeFeed: React.FC<HomeFeedProps> = ({
                 onClick={() => handleCategoryClick(cat)}
                 className="flex flex-col items-center shrink-0 relative cursor-pointer group"
               >
-                <span className={`text-[12.5px] font-extrabold px-1 tracking-wide transition-colors ${
-                  isActive ? 'text-neutral-900 font-black' : 'text-neutral-400 group-hover:text-neutral-700'
+                <span className={`text-[12.5px] px-1 tracking-wide transition-colors ${
+                  isActive ? 'text-neutral-900 font-black' : 'text-neutral-400 font-medium group-hover:text-neutral-700'
                 }`}>
                   {cat}
                 </span>

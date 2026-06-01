@@ -198,17 +198,19 @@ export default function App() {
           </div>
 
           {/* iOS Translucent/Dynamic Status Bar matching iOS color themes perfectly */}
-          <div 
-            className="absolute top-0 inset-x-0 h-12 px-6 pt-3.5 flex items-center justify-between z-[70] select-none pointer-events-none transition-all duration-300 bg-transparent"
+          <div
+            className="absolute top-0 inset-x-0 h-12 px-7 pt-1 flex items-center justify-between z-[70] select-none pointer-events-none transition-all duration-300 bg-transparent"
             style={{
               color: statusBarTheme.isDark ? '#FFFFFF' : '#111111'
             }}
           >
-            <span className="font-sans leading-none">{currentTimeStr}</span>
-            <div className="flex items-center gap-1.5">
-              <Wifi size={11} className={statusBarTheme.isDark ? 'text-white' : 'text-black'} />
-              <span className="text-[7.5px] tracking-tighter leading-none font-sans mt-0.5">5G</span>
-              <Battery size={13} className={statusBarTheme.isDark ? 'text-white' : 'text-black'} />
+            <span className="font-sans text-[14px] font-semibold leading-none tabular-nums tracking-tight">
+              {currentTimeStr}
+            </span>
+            <div className="flex items-center gap-1.5 leading-none">
+              <Wifi size={13} strokeWidth={2.4} />
+              <span className="text-[9.5px] font-semibold tracking-tight font-sans">5G</span>
+              <Battery size={15} strokeWidth={2} />
             </div>
           </div>
 

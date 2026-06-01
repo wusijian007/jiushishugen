@@ -337,7 +337,7 @@ export const BookingView: React.FC<BookingViewProps> = ({
             <div className="relative w-15 h-15 flex items-center justify-center mb-5.5">
               {/* Spinner Ring */}
               <div className="absolute inset-0 rounded-full border-[2px] border-neutral-100"></div>
-              <div className="absolute inset-0 rounded-full border-[2px] border-t-neutral-800 border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+              <div className="absolute inset-0 rounded-full border-[2px] border-t-[#E54555] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
               
               {/* Centered Fingerprint icon for Apple Pay Authenticity */}
               <div className="w-10 h-10 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-800 shadow-xs">
@@ -350,12 +350,12 @@ export const BookingView: React.FC<BookingViewProps> = ({
               正在安全支付
             </h3>
             
-            <p className="text-[11px] text-neutral-400 font-medium tracking-wide leading-relaxed min-h-[34px] flex items-center justify-center px-1">
+            <p className="text-[11px] text-neutral-400 font-medium tracking-wide leading-relaxed min-h-[18px] flex items-center justify-center px-1">
               {paymentStage}
             </p>
 
             {/* Discrete Hairline separator */}
-            <div className="w-full h-[0.5px] bg-neutral-100 my-4"></div>
+            <div className="w-full h-[0.5px] bg-neutral-100 my-2.5"></div>
 
             {/* Apple Pay total due styling */}
             <div className="flex flex-col items-center">

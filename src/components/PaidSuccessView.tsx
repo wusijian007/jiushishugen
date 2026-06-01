@@ -8,6 +8,8 @@ import huodongActiveSvg from '../resources/huodong01.svg';
 import quanbaoActiveSvg from '../resources/quanbao01.svg';
 import wodeActiveSvg from '../resources/wode01.svg';
 import profileIdentityPng from '../resources/0-001.png';
+import shimingrenzhengSvg from '../resources/shimingrenzheng.svg';
+import quanyihexiaoSvg from '../resources/quanyihexiao.svg';
 import profileDataRootsPng from '../resources/0-002.png';
 import profileBenefitsPng from '../resources/0-003.png';
 import profileAgreementPng from '../resources/0-004.png';
@@ -421,8 +423,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
     }
 
     if (showCSModal) {
-      // Customer Service Modal dims with black/60 opacity over Order Details screen (#E54555)
-      setStatusBarTheme({ bg: '#5B1B22', isDark: true });
+      // Customer Service sub-page (full-screen white)
+      setStatusBarTheme({ bg: '#FFFFFF', isDark: false });
       return;
     }
 
@@ -438,8 +440,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
     }
 
     if (profileModalType) {
-      // Profile modals dim user profile page (starts with #EC3450) with black/60
-      setStatusBarTheme({ bg: '#5E1420', isDark: true });
+      // Profile sub-pages (full-screen white)
+      setStatusBarTheme({ bg: '#FFFFFF', isDark: false });
       return;
     }
 
@@ -602,7 +604,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           />
 
           <PageTitleHeader
-            title="优惠券详情"
+            title="权益核销"
             onBack={() => setActiveCouponVoucher(null)}
             tone="dark"
             sticky={false}
@@ -612,16 +614,18 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
           <div className="flex-1 overflow-y-auto scrollbar-none px-3 pb-10 -mt-8 space-y-4 relative z-20">
             <section className="bg-white rounded-xl px-4 pt-4 pb-5 shadow-[0_6px_18px_rgba(15,23,42,0.03)] border border-neutral-100/70">
-              <div className="mb-4">
-                <h2 className="text-[17px] font-black text-[#1F2430] leading-none">优惠券码</h2>
-                <div className="w-6 h-[3px] rounded-full bg-[#FE7A25] mt-3 ml-7" />
+              <div className="mb-4 flex items-center gap-2">
+                <img src={quanyihexiaoSvg} alt="权益核销码" className="w-[18px] h-[18px] shrink-0" />
+                <h2 className="text-[14px] font-medium text-[#1F2430] leading-none">权益核销码</h2>
               </div>
 
               <div className="flex flex-col items-center">
-                <div className="mt-2 mb-1">
+                <div className="w-full h-px bg-neutral-200/70 mb-4" />
+                <p className="text-[13px] text-neutral-500 font-medium mb-3">请向商家出示以下二维码</p>
+                <div className="mt-2 mb-4">
                   <CouponQrCode />
                 </div>
-                <p className="text-[13px] text-neutral-400 font-medium mb-2">线下扫码核销</p>
+                <p className="text-[13px] text-neutral-400 font-medium mb-4">线下扫码核销</p>
                 <div className="w-[240px] h-[43px] rounded-lg border border-neutral-200 bg-white flex items-center justify-center shadow-[inset_0_1px_1px_rgba(15,23,42,0.02)]">
                   <span className="text-[18px] font-black tracking-wide bg-gradient-to-r from-[#FF8A55] via-[#D24CFF] to-[#3B82F6] bg-clip-text text-transparent">
                     {couponDisplayCode}
@@ -674,25 +678,27 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
         {/* Dynamic sub-tab context switcher */}
         {activeSubTab === 'huodong' ? (
+          <>
+            {/* Back button (fixed — does NOT scroll with content) */}
+            <button
+              type="button"
+              onClick={() => {
+                nav?.reset?.();
+              }}
+              className="absolute top-[52px] left-4 w-9 h-9 rounded-full bg-black/25 backdrop-blur-md hover:bg-black/40 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 z-40"
+              title="返回"
+            >
+              <ChevronLeft size={22} className="stroke-[2]" />
+            </button>
+
           <div ref={activityScrollRef} className="flex-1 overflow-y-auto scrollbar-none flex flex-col">
             {/* Header background with football stadium banner */}
             <div className="relative w-full h-[390px] shrink-0 overflow-hidden bg-neutral-900 flex flex-col justify-end">
-              <img 
-                src={huodongBannerPng} 
-                alt="观赛专属福利" 
+              <img
+                src={huodongBannerPng}
+                alt="观赛专属福利"
                 className="absolute inset-0 w-full h-full object-cover object-top opacity-100"
               />
-              {/* Back button */}
-              <button 
-                type="button"
-                onClick={() => {
-                  setStage('details');
-                }}
-                className="absolute top-[52px] left-4 w-9 h-9 rounded-full bg-black/25 backdrop-blur-md hover:bg-black/40 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95 z-30"
-                title="返回"
-              >
-                <ChevronLeft size={22} className="stroke-[2]" />
-              </button>
 
               {/* Semi-translucent gradient on banner */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-transparent to-transparent pointer-events-none" />
@@ -829,7 +835,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               </div>
 
               {/* "一键领取" red trigger button */}
-              <div className="pt-2">
+              <div>
                 <button
                   type="button"
                   onClick={() => {
@@ -873,6 +879,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
             </div>
           </div>
+          </>
         ) : activeSubTab === 'quanbao' ? (
           <div className="flex-1 overflow-y-auto scrollbar-none flex flex-col bg-[#FAF7F7] relative">
             {/* Header representing User Coupon package view */}
@@ -902,7 +909,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             </div>
 
             {/* 2. Horizontal status filtering tabs with gradient active indicator line under active selection */}
-            <div className="bg-white border-b border-neutral-100 px-4 py-2 flex items-center justify-around text-xs shrink-0 select-none font-bold">
+            <div className="bg-white border-b border-neutral-100 px-4 py-2 flex items-center justify-around text-[14px] shrink-0 select-none">
               {[
                 { key: 'usable', label: '全部可用' },
                 { key: 'soon', label: '即将过期' },
@@ -916,15 +923,9 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     type="button"
                     onClick={() => {
                       setActiveFilterTab(tab.key as any);
-                      if (tab.key !== 'usable' && tab.key !== 'soon') {
-                        setLocalToast(`📋 您暂无已使用或过期的观赛消费卡券`);
-                      } else {
-                        setLocalToast(`已切换至：${tab.label}`);
-                      }
-                      setTimeout(() => setLocalToast(null), 1500);
                     }}
                     className={`relative pb-2 px-1 transition-all duration-200 cursor-pointer ${
-                      isActive ? 'text-[#EF549F] font-black scale-102' : 'text-neutral-400 font-bold hover:text-neutral-700'
+                      isActive ? 'text-[#EF549F] font-black scale-102' : 'text-neutral-400 font-medium hover:text-neutral-700'
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -951,10 +952,10 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     onClick={() => {
                       toggleCouponCategory(cat.key as 'wenlv' | 'shenghuo' | 'yule');
                     }}
-                    className={`px-4.5 py-1.5 text-xs rounded-full transition-all duration-300 font-extrabold cursor-pointer active:scale-95 ${
+                    className={`px-4.5 py-1.5 text-xs rounded-full transition-all duration-300 cursor-pointer active:scale-95 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#FF7295] via-[#B981FC] to-[#5CA4FA] text-white shadow-sm shadow-[#BA81FC]/10'
-                        : 'bg-[#F3F4F6] text-neutral-500 hover:bg-neutral-200'
+                        ? 'bg-gradient-to-r from-[#FF7295] via-[#B981FC] to-[#5CA4FA] text-white font-black shadow-sm shadow-[#BA81FC]/10'
+                        : 'bg-[#F3F4F6] text-neutral-500 font-medium hover:bg-neutral-200'
                     }`}
                   >
                     {cat.label}
@@ -1198,43 +1199,39 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               <div className="bg-white rounded-3xl p-5 shadow-[0_8px_32px_rgba(229,69,85,0.03)] border border-rose-100/10 space-y-6 text-left relative">
                 
                 {/* User detailed avatar block */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-neutral-100/70">
-                  <div className="flex items-center gap-3">
-                    {/* Rounded avatar representing cute doll character Toy Duck wearing red bow hat */}
-                    <div className="w-[56px] h-[56px] rounded-full border border-neutral-100 overflow-hidden shrink-0 shadow-xs bg-neutral-50 relative">
-                      <img 
-                        src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=150" 
-                        alt="达可小丫" 
-                        className="w-full h-full object-cover scale-102"
-                      />
-                    </div>
-                    
-                    <div className="space-y-1.5 text-left">
-                      <h4 className="font-black text-[17px] text-neutral-850 tracking-tight leading-none">
-                        达可小丫
-                      </h4>
+                <div className="flex items-center gap-3 pb-3.5 border-b border-neutral-100/70">
+                  {/* Rounded avatar representing cute doll character Toy Duck wearing red bow hat */}
+                  <div className="w-[56px] h-[56px] rounded-full border border-neutral-100 overflow-hidden shrink-0 shadow-xs bg-neutral-50 relative">
+                    <img
+                      src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=150"
+                      alt="达可小丫"
+                      className="w-full h-full object-cover scale-102"
+                    />
+                  </div>
+
+                  <div className="flex-1 space-y-1.5 text-left min-w-0">
+                    <h4 className="font-black text-[17px] text-neutral-850 tracking-tight leading-none">
+                      达可小丫
+                    </h4>
+                    <div className="flex items-center justify-between gap-2">
                       <p className="text-[13px] text-neutral-500 font-bold tracking-normal leading-none font-mono">
                         156****6378
                       </p>
+
+                      {/* Verified certificate Badge button in pink-rose border */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLocalToast('✓ 账户安全等级：极高 (已实名认证)');
+                          setTimeout(() => setLocalToast(null), 2500);
+                        }}
+                        className="border border-[#E54555]/30 bg-[#FFF5F6] px-1.5 py-0.5 rounded-sm flex items-center gap-1 shrink-0 select-none shadow-3xs cursor-pointer active:scale-95 transition-all text-left"
+                      >
+                        <img src={shimingrenzhengSvg} alt="已实名认证" width={10} height={11} className="shrink-0" />
+                        <span className="text-[#E54555] text-[10px] font-black tracking-wider leading-none">已实名认证</span>
+                      </button>
                     </div>
                   </div>
-
-                  {/* Verified certificate Badge button in pink-rose border */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLocalToast('✓ 账户安全等级：极高 (已实名认证)');
-                      setTimeout(() => setLocalToast(null), 2500);
-                    }}
-                    className="border border-[#E54555]/30 bg-[#FFF5F6] px-2.5 py-1 rounded-lg flex items-center gap-1 shrink-0 select-none shadow-3xs cursor-pointer active:scale-95 transition-all text-left"
-                  >
-                    {/* Custom SVG Shield verification symbol */}
-                    <svg width="10" height="11" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#E54555]">
-                      <path d="M6 1.5L2 3V6C2 8.76 3.7 11.28 6 12C8.3 11.28 10 8.76 10 6V3L6 1.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="rgba(229,69,85,0.15)"/>
-                      <path d="M4.5 6.5L5.5 7.5L7.5 5.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    <span className="text-[#E54555] text-[10px] font-black tracking-wider leading-none">已实名认证</span>
-                  </button>
                 </div>
 
                 {/* 2x3 Grid of pastel elements exactly copying Image 1 */}
@@ -1388,23 +1385,24 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           </button>
         </div>
 
-        {/* HIGH-FIDELITY INTERACTIVE METADATA OVERLAY MODALS FOR PROFILE OPTIONS */}
+        {/* PROFILE SECONDARY SUB-PAGES (二级页面) */}
         {profileModalType && (
-          <div className="absolute inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-5 animate-fadeIn">
-            {/* Backdrop click to dismiss */}
-            <div className="absolute inset-0" onClick={() => setProfileModalType(null)} />
-            
-            <div className="relative bg-white w-full max-w-[310px] p-5.5 rounded-3xl shadow-2xl z-51 border border-neutral-100 text-left animate-scaleUp">
-              {/* Close button */}
-              <button 
-                type="button" 
-                onClick={() => setProfileModalType(null)}
-                className="absolute top-4.5 right-4.5 w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-550 hover:text-neutral-750 flex items-center justify-center transition-colors cursor-pointer"
-                title="关闭"
-              >
-                <X size={13} className="stroke-[3]" />
-              </button>
+          <div className="absolute inset-0 bg-white z-60 flex flex-col animate-fadeIn">
+            <PageTitleHeader
+              title={
+                profileModalType === 'identity' ? '数字身份' :
+                profileModalType === 'dataroots' ? '我的数根' :
+                profileModalType === 'benefits' ? '我的权益' :
+                profileModalType === 'agreement' ? '服务协议' :
+                '授权管理'
+              }
+              onBack={() => setProfileModalType(null)}
+              sticky={false}
+              border
+              className="shrink-0 z-10"
+            />
 
+            <div className="flex-1 overflow-y-auto scrollbar-none px-5 pb-10 pt-2 text-left">
               {profileModalType === 'identity' ? (
                 <div className="space-y-4 pt-1">
                   <div className="flex items-center gap-2.5">
@@ -2252,34 +2250,35 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         </div>
       )}
 
-      {/* CUSTOMER SERVICE MODAL */}
+      {/* CUSTOMER SERVICE SECONDARY SUB-PAGE (二级页面) */}
       {showCSModal && (
-        <div className="absolute inset-0 bg-black/60 z-50 flex items-center justify-center p-5 backdrop-blur-xs transition-opacity duration-300">
-          <div className="bg-white rounded-3xl w-full max-w-[280px] p-5 text-center space-y-4 shadow-2xl relative">
-            <button 
-              onClick={() => setShowCSModal(false)}
-              className="absolute top-4 right-4 w-6 h-6 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-500 flex items-center justify-center"
-            >
-              <X size={11} />
-            </button>
+        <div className="absolute inset-0 bg-white z-60 flex flex-col animate-fadeIn">
+          <PageTitleHeader
+            title="客服咨询"
+            onBack={() => setShowCSModal(false)}
+            sticky={false}
+            border
+            className="shrink-0 z-10"
+          />
 
-            <div className="w-12 h-12 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto border border-blue-100">
-              <Headphones size={20} />
+          <div className="flex-1 overflow-y-auto scrollbar-none px-5 pt-8 pb-10 text-center space-y-5">
+            <div className="w-14 h-14 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto border border-blue-100">
+              <Headphones size={24} />
             </div>
 
-            <div className="space-y-1">
-              <h4 className="font-extrabold text-sm text-neutral-900">官方赛事在线客服</h4>
-              <p className="text-[10px] text-neutral-400 font-semibold leading-relaxed">
+            <div className="space-y-1.5">
+              <h4 className="font-extrabold text-[15px] text-neutral-900">官方赛事在线客服</h4>
+              <p className="text-[11px] text-neutral-500 font-semibold leading-relaxed px-2">
                 当前排队咨询人数较多。如果是关于退改问题，本场可在票档详情须知中查看。如有紧急事宜，可拨打客服热线：
               </p>
-              <p className="text-xs font-black text-blue-600 font-mono pt-1">
+              <p className="text-[15px] font-black text-blue-600 font-mono pt-2">
                 400-820-8820
               </p>
             </div>
 
             <button
               onClick={() => setShowCSModal(false)}
-              className="w-full py-2.5 bg-neutral-900 hover:bg-black text-white text-[11px] font-black tracking-wide rounded-xl active:scale-95 transition-all cursor-pointer"
+              className="w-full py-3 bg-neutral-900 hover:bg-black text-white text-[12px] font-black tracking-wide rounded-2xl active:scale-95 transition-all cursor-pointer"
             >
               我知道了
             </button>
