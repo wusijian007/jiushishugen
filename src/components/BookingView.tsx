@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { TicketEvent, MyTicket } from '../types';
 import { 
   ChevronLeft,
-  X,
   Plus,
   Minus,
   Loader2,
@@ -167,18 +166,7 @@ export const BookingView: React.FC<BookingViewProps> = ({
           <ChevronLeft size={20} className="stroke-[2.5]" />
         </button>
         <h4 className="font-extrabold text-[15px] text-neutral-900 tracking-wide">选择票档</h4>
-        <button 
-          onClick={() => {
-            if (nav) {
-              nav.pop();
-              nav.pop(); // Go all the way back
-            }
-          }}
-          className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-500 transition-colors cursor-pointer"
-          title="返回首页"
-        >
-          <X size={14} />
-        </button>
+        <div className="w-9 h-9" aria-hidden="true" />
       </div>
 
       {/* 2. MAIN SCROLLABLE WRAPPER */}

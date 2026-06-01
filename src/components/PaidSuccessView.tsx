@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { TicketEvent } from '../types';
-import shenfenshouquanSvg from '../resources/shenfenshouquan.svg';
 import huodongBannerPng from '../resources/huodongbanner.png';
 import lingquPng from '../resources/lingqu.png';
+import lingquChenggongPng from '../resources/lingquchengggong.png';
 import { 
   ChevronLeft, 
   MapPin, 
@@ -67,6 +67,119 @@ const WodeSvgIcon: React.FC<{ active: boolean }> = ({ active }) => (
     <path d="M14.3852 0.00801389C14.5489 -0.0177457 14.6053 0.0211926 14.7535 0.0876616C14.9327 0.480657 15.0255 0.920847 15.1902 1.31134C15.4093 1.78097 15.9719 1.99408 16.4317 2.14682C16.5994 2.19096 16.9288 2.23112 16.9899 2.43636C17.0966 2.79516 16.3294 2.98422 16.1423 3.04024C15.4151 3.25791 15.1421 3.62646 14.9584 4.34159C14.9192 4.49426 14.8458 4.7461 14.7711 4.89779C14.7107 4.93449 14.6199 4.97569 14.5542 5.00782C14.0889 5.07988 14.119 4.42553 13.98 4.12596C13.8748 3.89914 13.7847 3.66429 13.6256 3.46523C13.2395 2.9821 12.4834 3.0698 12.059 2.66799C12.0028 2.61247 11.9921 2.50495 12.0048 2.42362C12.189 2.15078 13.1348 2.08081 13.5114 1.69377C13.8607 1.37435 13.9953 0.94939 14.1161 0.505473C14.1702 0.30648 14.2031 0.133937 14.3852 0.00801389Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
     <path d="M12.0773 6.73953C13.4846 6.66246 14.6175 8.14529 14.2943 9.48712C14.1404 10.1469 13.7282 10.7169 13.1506 11.0686C12.7027 11.2947 12.0592 11.4217 11.5906 11.2005C11.3774 11.0999 11.2797 10.9791 11.1309 10.806C11.1625 10.7368 11.2035 10.664 11.2405 10.5971C11.7121 9.74306 12.0242 8.70199 11.9932 7.721C11.9838 7.42423 11.9243 7.11538 11.8802 6.81618C11.9392 6.75009 11.9745 6.76204 12.0773 6.73953Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
     <path d="M13.7222 12.1142C14.0811 12.1531 14.2568 12.1663 14.5942 12.3112C15.7071 12.7895 16.2111 14.1963 15.6994 15.2858C15.4753 15.7631 15.0785 15.9329 14.6036 16.0965C14.3646 16.144 14.2281 16.1496 13.9825 16.16C13.9494 15.9002 13.9427 15.6233 13.8985 15.3608C13.7336 14.3816 13.254 13.1037 12.4258 12.5011C13.0058 12.3858 13.1792 12.3481 13.7222 12.1142 Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
+  </svg>
+);
+
+const AuthConnectionIllustration: React.FC = () => (
+  <svg
+    viewBox="0 0 220 92"
+    role="img"
+    aria-label="授权连接动画"
+    className="mx-auto h-[86px] w-[210px] overflow-visible"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="authPurpleGrad" x1="140" y1="20" x2="188" y2="70" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#9B5CFF" />
+        <stop offset="100%" stopColor="#6E1BFF" />
+      </linearGradient>
+      <linearGradient id="authLineGrad" x1="82" y1="46" x2="138" y2="46" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#F8A6B1" stopOpacity="0.1" />
+        <stop offset="45%" stopColor="#E54555" stopOpacity="0.52" />
+        <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.12" />
+      </linearGradient>
+      <filter id="authSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#E54555" floodOpacity="0.08" />
+      </filter>
+      <filter id="authVioletShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#7C3AED" floodOpacity="0.08" />
+      </filter>
+    </defs>
+
+    <g filter="url(#authSoftShadow)">
+      <circle cx="56" cy="46" r="32" fill="#FFF0F2">
+        <animate attributeName="r" values="31;34;31" dur="4.2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="56" cy="46" r="24" fill="#FFF7F8" />
+      <circle cx="56" cy="46" r="30.5" stroke="#FFE0E5" strokeWidth="1.2" opacity="0.9" />
+      <g transform="translate(56 46)">
+        <animateTransform
+          attributeName="transform"
+          type="scale"
+          additive="sum"
+          values="1;1.045;1"
+          dur="4.2s"
+          repeatCount="indefinite"
+        />
+        <g transform="matrix(0.43 0 0 0.43 -15.05 -13.33)">
+          <path d="M58.9887 35.9811L44.2924 61.9997H5.52772C1.27939 61.9997 -1.37666 57.4071 0.747446 53.7331L4.72987 46.8454H35.9193C41.8013 46.845 44.3828 39.433 39.8422 35.6989C38.6477 34.7162 38.3345 33.0051 39.1166 31.6715L47.8724 16.7546L58.9887 35.9811Z" fill="#E60012" />
+          <path d="M69.2523 53.7331C71.3765 57.4071 68.7214 61.9997 64.473 61.9997H50.1449C50.148 61.9943 50.1505 61.9885 50.1537 61.9831L62.1791 41.4987L69.2523 53.7331Z" fill="#E60012" />
+          <path d="M30.2211 2.75553C32.3453 -0.918497 37.6555 -0.918525 39.7797 2.75553L44.7455 11.3454L31.8285 34.2135C30.9658 35.7408 31.1193 37.6383 32.2162 39.0075C32.9671 39.945 32.2973 41.3337 31.0951 41.3337H7.91639L30.2211 2.75553Z" fill="#E60012" />
+        </g>
+      </g>
+    </g>
+
+    <path
+      d="M88 46H132"
+      stroke="#D6D8DE"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeDasharray="1 8"
+      opacity="0.75"
+    />
+    <path
+      d="M88 46H132"
+      stroke="url(#authLineGrad)"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeDasharray="18 54"
+      strokeDashoffset="72"
+    >
+      <animate attributeName="stroke-dashoffset" values="72;0;-72" dur="3.8s" repeatCount="indefinite" />
+    </path>
+    <circle cx="88" cy="46" r="2.6" fill="#FCA5B2">
+      <animate attributeName="cx" values="88;132;88" dur="3.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;0" dur="3.8s" repeatCount="indefinite" />
+      <animate attributeName="r" values="1.8;3.2;1.8" dur="3.8s" repeatCount="indefinite" />
+    </circle>
+
+    <g filter="url(#authVioletShadow)">
+      <circle cx="164" cy="46" r="32" fill="#F5F3FF">
+        <animate attributeName="r" values="32;30.5;32" dur="4.2s" begin="0.6s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="164" cy="46" r="24" fill="#FAF9FF" />
+      <circle cx="164" cy="46" r="30.5" stroke="#E9E1FF" strokeWidth="1.2" opacity="0.9" />
+      <g transform="translate(164 46)">
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          additive="sum"
+          values="0;8;0;-6;0"
+          dur="5.2s"
+          repeatCount="indefinite"
+        />
+        <path
+          d="M0 -16C3.2 -6.8 6.8 -3.2 16 0C6.8 3.2 3.2 6.8 0 16C-3.2 6.8 -6.8 3.2 -16 0C-6.8 -3.2 -3.2 -6.8 0 -16Z"
+          fill="url(#authPurpleGrad)"
+        >
+          <animate attributeName="opacity" values="0.88;1;0.88" dur="3.8s" repeatCount="indefinite" />
+        </path>
+        <path d="M0 -7C1.35 -3 3 -1.35 7 0C3 1.35 1.35 3 0 7C-1.35 3 -3 1.35 -7 0C-3 -1.35 -1.35 -3 0 -7Z" fill="white" fillOpacity="0.18" />
+      </g>
+    </g>
+
+    <g opacity="0.9">
+      <circle cx="31" cy="25" r="2.3" fill="#FFE5EA">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.6s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="190" cy="24" r="2.1" fill="#EEE7FF">
+        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="4.8s" begin="0.4s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="145" cy="69" r="1.7" fill="#E54555" opacity="0.2">
+        <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4.1s" begin="1s" repeatCount="indefinite" />
+      </circle>
+    </g>
   </svg>
 );
 
@@ -164,6 +277,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   // Stage state for SMS authorization flow
   const [stage, setStage] = useState<'details' | 'authorize' | 'benefits'>('details');
   const [smsCode, setSmsCode] = useState('');
+  const [isSmsInputActive, setIsSmsInputActive] = useState(false);
+  const smsInputRef = useRef<HTMLInputElement>(null);
 
   const [timer, setTimer] = useState(26);
   const [isVerifying, setIsVerifying] = useState(false);
@@ -182,6 +297,13 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   const [couponSearchKeyword, setCouponSearchKeyword] = useState('');
   const [activeCouponVoucher, setActiveCouponVoucher] = useState<{ merchantName: string; couponName: string; code: string } | null>(null);
   const [profileModalType, setProfileModalType] = useState<'identity' | 'dataroots' | 'benefits' | 'agreement' | 'authorizations' | null>(null);
+
+  useEffect(() => {
+    setIsSmsInputActive(false);
+    if (stage === 'authorize') {
+      setSmsCode('');
+    }
+  }, [stage]);
 
   // Update status bar dynamically in real-time matching iOS viewport behavior
   useEffect(() => {
@@ -282,9 +404,16 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
     setTimeout(() => setLocalToast(null), 2000);
   };
 
+  const activateSmsInput = () => {
+    if (isVerifying) return;
+    setIsSmsInputActive(true);
+    window.setTimeout(() => smsInputRef.current?.focus(), 80);
+  };
+
   // Helper to handle manual keystrokes from simulated keyboard
   const handleKeyClick = (key: string) => {
     if (isVerifying) return;
+    setIsSmsInputActive(true);
     if (key === 'delete') {
       setSmsCode(prev => prev.slice(0, -1));
     } else if (key === '+ * #') {
@@ -559,12 +688,12 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         ) : activeSubTab === 'quanbao' ? (
           <div className="flex-1 overflow-y-auto scrollbar-none flex flex-col bg-[#FAF7F7] relative">
             {/* Header representing User Coupon package view */}
-            <div className="sticky top-0 bg-white border-b border-rose-100/10 pb-4 pt-12 px-5 text-center shrink-0 z-10 flex items-center justify-center relative">
+            <div className="sticky top-0 bg-white border-b border-rose-100/10 pb-2 pt-12 px-5 text-center shrink-0 z-10 flex items-center justify-center relative">
               <span className="font-extrabold text-neutral-800 text-[15.5px] tracking-wide">我的券包</span>
             </div>
 
             {/* 1. Dynamic active Search bar */}
-            <div className="bg-white px-4 pt-3.5 pb-2 shrink-0 flex items-center">
+            <div className="bg-white px-4 pt-2 pb-2 shrink-0 flex items-center">
               <div className="relative flex-1">
                 <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
                 <input 
@@ -744,7 +873,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                 }
 
                 return filtered.map((merchant) => (
-                  <div key={merchant.id} className="bg-white rounded-3xl p-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-neutral-100 space-y-3.5">
+                  <div key={merchant.id} className="bg-white rounded-2xl p-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-neutral-100 space-y-3.5">
                     
                     {/* Card Merchant Header Info exactly modeled from Image 2 */}
                     <div className="flex items-center gap-2.5 pb-2 border-b border-neutral-100">
@@ -1431,10 +1560,13 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         {/* CLAIM SUCCESS DIALOG CONFIRMATION MODAL */}
         {showClaimSuccessModal && (
           <div className="absolute inset-0 bg-black/65 z-60 flex items-center justify-center p-5 backdrop-blur-xs transition-opacity duration-300 animate-fadeIn">
-            <div className="bg-white rounded-3xl w-full max-w-[285px] p-6 text-center space-y-5 shadow-2xl relative animate-scaleUp">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-100 shadow-xs">
-                <Check size={24} className="stroke-[3.5]" />
-              </div>
+            <div className="bg-white rounded-3xl w-full max-w-[285px] px-6 pb-6 pt-[92px] text-center space-y-5 shadow-2xl relative animate-scaleUp">
+              <img
+                src={lingquChenggongPng}
+                alt="领取成功"
+                className="absolute left-1/2 top-0 w-[185px] h-auto -translate-x-1/2 -translate-y-[55%] object-contain select-none pointer-events-none drop-shadow-[0_12px_20px_rgba(168,79,27,0.18)]"
+                referrerPolicy="no-referrer"
+              />
 
               <div className="space-y-2">
                 <h4 className="font-black text-[15.5px] text-neutral-900 tracking-wide leading-tight">权益领取成功！</h4>
@@ -1456,7 +1588,11 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                 <button
                   onClick={() => {
                     setShowClaimSuccessModal(false);
-                    onViewTickets();
+                    setStage('benefits');
+                    setActiveSubTab('quanbao');
+                    setActiveFilterTab('usable');
+                    setActiveCategory('shenghuo');
+                    setCouponSearchKeyword('');
                   }}
                   className="w-full py-2.5 bg-[#E54555] hover:bg-[#d03d4c] text-white text-[11px] font-black tracking-wide rounded-xl active:scale-95 transition-all cursor-pointer shadow-md shadow-rose-500/10"
                 >
@@ -1606,7 +1742,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         )}
 
         {/* Content of the Authorize screen */}
-        <div className="flex-1 px-5 pt-16 overflow-y-auto space-y-5 pb-4">
+        <div className={`flex-1 px-5 pt-16 overflow-y-auto space-y-5 transition-[padding-bottom] duration-300 ease-out ${isSmsInputActive ? 'pb-[230px]' : 'pb-4'}`}>
           {/* Back Button matching screenshot */}
           <div className="pt-2 pb-1.5 shrink-0">
             <button 
@@ -1639,7 +1775,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
           {/* SMS Countdown Display Header */}
           <div className="pt-3 flex justify-between items-center text-[11.5px] font-bold text-[#868C96]">
-            <span>已发送至158****1031</span>
+            <span className="text-[#5F6671]">已发送至158****1031</span>
             {timer > 0 ? (
               <span className="text-[#868C96] font-medium">{timer}秒后可重发</span>
             ) : (
@@ -1654,8 +1790,12 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           </div>
 
           {/* SMS Code Grids Input wrapper with click support to trigger focusing */}
-          <div className="relative w-full pt-1">
+          <div
+            className="relative w-full pt-1 cursor-text"
+            onClick={activateSmsInput}
+          >
             <input
+              ref={smsInputRef}
               type="text"
               pattern="[0-9]*"
               inputMode="numeric"
@@ -1667,9 +1807,9 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                   setSmsCode(val);
                 }
               }}
+              onFocus={() => setIsSmsInputActive(true)}
               disabled={isVerifying}
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-35"
-              autoFocus
             />
             
             {/* Visual 6 boxes with blink animations and real placeholders */}
@@ -1677,17 +1817,18 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               {Array(6).fill(null).map((_, idx) => {
                 const digit = smsCode[idx] || '';
                 const isCurrent = idx === smsCode.length;
+                const shouldShowFocus = isSmsInputActive && isCurrent && !isVerifying;
                 return (
                   <div 
                     key={idx}
                     className={`h-[56px] rounded-xl flex items-center justify-center font-bold text-[22px] text-neutral-800 transition-all duration-150 ${
-                      isCurrent && !isVerifying
+                      shouldShowFocus
                         ? 'bg-[#F4F5F7] border border-[#E54555] ring-1 ring-[#E54555]/10 shadow-xs' 
                         : 'bg-[#F2F3F5] border border-transparent'
                     }`}
                   >
                     {digit}
-                    {isCurrent && !isVerifying && (
+                    {shouldShowFocus && (
                       <span className="w-[1.5px] h-6 bg-[#E54555] animate-pulse ml-0.5" />
                     )}
                   </div>
@@ -1725,7 +1866,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         </div>
 
         {/* CUSTOM SIMULATED iOS SLIDING NUMERIC KEYBOARD */}
-        <div className="bg-[#E2E4E9] border-t border-neutral-300 px-1.5 pt-2 pb-6 shrink-0 w-full animate-slideUp">
+        <div className={`absolute left-0 right-0 bottom-0 z-40 bg-[#E2E4E9] border-t border-neutral-300 px-1.5 pt-2 pb-6 w-full shadow-[0_-10px_28px_rgba(15,23,42,0.08)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isSmsInputActive ? 'translate-y-0 pointer-events-auto' : 'translate-y-full pointer-events-none'}`}>
           {/* iOS SMS Autofill suggestion bar */}
           <button
             type="button"
@@ -1964,12 +2105,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               <X size={11} />
             </button>
 
-            <img 
-              src={shenfenshouquanSvg} 
-              alt="授权登录" 
-              className="w-[154px] h-auto mx-auto object-contain animate-scaleUp"
-              referrerPolicy="no-referrer"
-            />
+            <AuthConnectionIllustration />
 
             <div className="space-y-1.5 pt-1.5">
               <h4 className="font-extrabold text-[15px] text-neutral-900 tracking-wide">授权登录Cbest</h4>
