@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TicketEvent } from '../types';
+import { PageTitleHeader } from './PageTitleHeader';
 import { 
-  ChevronLeft, 
   MapPin, 
   Check, 
   AlertCircle, 
@@ -61,20 +61,12 @@ export const ProjectDetailsView: React.FC<ProjectDetailsViewProps> = ({
     <div className="absolute inset-0 bg-white z-45 flex flex-col h-full w-full overflow-hidden text-left font-sans select-none pb-12">
       
       {/* 1. STICKY TOP APPBAR */}
-      <div className="sticky top-0 bg-white border-b border-neutral-100 px-4.5 pb-3.5 pt-12 flex items-center justify-between z-30 shrink-0">
-        <button 
-          type="button" 
-          onClick={() => {
-            if (nav) nav.pop();
-          }}
-          className="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-800 transition-colors cursor-pointer active:scale-90"
-          title="返回"
-        >
-          <ChevronLeft size={20} className="stroke-[2.5]" />
-        </button>
-        <h4 className="font-bold text-[15px] text-neutral-900 tracking-wide">项目详情</h4>
-        <div className="w-9 h-9 opacity-0"></div> {/* Balanced layout empty spacer */}
-      </div>
+      <PageTitleHeader
+        title="项目详情"
+        onBack={() => {
+          if (nav) nav.pop();
+        }}
+      />
 
       {/* 2. SCROLLABLE DETAILS CONTENT */}
       <div className="flex-1 overflow-y-auto scrollbar-none pb-20">

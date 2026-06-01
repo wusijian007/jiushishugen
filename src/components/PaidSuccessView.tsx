@@ -1,8 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { TicketEvent } from '../types';
+import { PageTitleHeader } from './PageTitleHeader';
 import huodongBannerPng from '../resources/huodongbanner.png';
 import lingquPng from '../resources/lingqu.png';
 import lingquChenggongPng from '../resources/lingquchengggong.png';
+import huodongActiveSvg from '../resources/huodong01.svg';
+import quanbaoActiveSvg from '../resources/quanbao01.svg';
+import wodeActiveSvg from '../resources/wode01.svg';
+import profileIdentityPng from '../resources/0-001.png';
+import profileDataRootsPng from '../resources/0-002.png';
+import profileBenefitsPng from '../resources/0-003.png';
+import profileAgreementPng from '../resources/0-004.png';
+import profileAuthorizationPng from '../resources/0-005.png';
+import profileSupportPng from '../resources/0-006.png';
 import { 
   ChevronLeft, 
   MapPin, 
@@ -21,10 +31,10 @@ import {
 const HuodongIcon: React.FC<{ active: boolean }> = ({ active }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[20px] h-[20px] transition-all duration-305">
     <defs>
-      <linearGradient id="huodongGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#F43F5E" />
-        <stop offset="50%" stopColor="#D946EF" />
-        <stop offset="100%" stopColor="#3B82F6" />
+      <linearGradient id="huodongGrad" x1="0" y1="0.5" x2="1" y2="0.5" gradientTransform="rotate(264.38 .5 .5)">
+        <stop offset="0%" stopColor="#84F6FF" />
+        <stop offset="48.79%" stopColor="#D24CFF" />
+        <stop offset="100%" stopColor="#FE9E30" />
       </linearGradient>
     </defs>
     <path d="M6.55159 6.76172C6.90104 6.78321 7.21102 6.59379 7.46273 6.36719C8.10081 5.79286 10.167 2.36592 10.2078 1.54785C10.2283 1.13725 10.0965 0.740675 9.81331 0.439453C9.50193 0.108328 9.15667 0.0172783 8.72054 0C8.1673 0.0142921 7.5775 0.249231 7.31917 0.75C6.6817 1.98568 5.89756 3.14053 5.21468 4.34473C4.5695 5.48255 5.24055 6.56016 6.49593 6.75684C6.51446 6.7586 6.53303 6.76059 6.55159 6.76172Z" fill={active ? "url(#huodongGrad)" : "#C8C8C8"} />
@@ -40,10 +50,10 @@ const HuodongIcon: React.FC<{ active: boolean }> = ({ active }) => (
 const QuanbaoSvgIcon: React.FC<{ active: boolean }> = ({ active }) => (
   <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[20px] h-[17px] transition-all duration-305">
     <defs>
-      <linearGradient id="quanbaoGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#F43F5E" />
-        <stop offset="50%" stopColor="#D946EF" />
-        <stop offset="100%" stopColor="#3B82F6" />
+      <linearGradient id="quanbaoGrad" x1="0" y1="0.5" x2="1" y2="0.5" gradientTransform="rotate(264.38 .5 .5)">
+        <stop offset="0%" stopColor="#84F6FF" />
+        <stop offset="48.79%" stopColor="#D24CFF" />
+        <stop offset="100%" stopColor="#FE9E30" />
       </linearGradient>
     </defs>
     <path fillRule="evenodd" clipRule="evenodd" d="M14.4268 5C15.2963 5.00005 15.9998 5.68088 16 6.52246V8.81934C16 9.37344 15.532 9.82227 14.9639 9.82227H14.4053C13.7323 9.82227 13.1856 10.3506 13.1855 11.002C13.1855 11.6533 13.7322 12.1826 14.4053 12.1826H14.96C15.5324 12.1827 15.996 12.6348 15.9961 13.1846V15.4727C15.9917 16.3186 15.2877 17 14.418 17H1.57812C0.708512 17 0.00405894 16.3191 0.00390625 15.4775V13.168C0.00390625 12.6139 0.47194 12.1651 1.04004 12.165H1.52539C2.19821 12.165 2.74875 11.6326 2.74902 10.9814C2.74902 10.3301 2.19837 9.79694 1.52539 9.79688H1.03613C0.756583 9.79688 0.498384 9.69112 0.301758 9.50098C0.105198 9.31074 0.00011455 9.05667 0 8.78613L0.00878906 6.51465C0.0131594 5.67716 0.716717 5.00003 1.58203 5H14.4268ZM5.51074 12.0693C5.22249 12.0696 4.98633 12.2981 4.98633 12.5771C4.9865 12.856 5.22259 13.0838 5.51074 13.084H10.6377C10.926 13.084 11.1619 12.8562 11.1621 12.5771C11.1621 12.298 10.9261 12.0694 10.6377 12.0693H5.51074ZM5.53809 8.84863C5.24971 8.84872 5.01367 9.07733 5.01367 9.35645C5.01391 9.63537 5.24986 9.8632 5.53809 9.86328H10.6602C10.9528 9.86328 11.1892 9.63542 11.1895 9.35645C11.1895 9.07738 10.9533 8.8488 10.665 8.84863H5.53809Z" fill={active ? "url(#quanbaoGrad)" : "#C8C8C8"} />
@@ -56,10 +66,10 @@ const QuanbaoSvgIcon: React.FC<{ active: boolean }> = ({ active }) => (
 const WodeSvgIcon: React.FC<{ active: boolean }> = ({ active }) => (
   <svg width="17" height="19" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[17px] h-[19px] transition-all duration-305">
     <defs>
-      <linearGradient id="wodeGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#F43F5E" />
-        <stop offset="50%" stopColor="#D946EF" />
-        <stop offset="100%" stopColor="#3B82F6" />
+      <linearGradient id="wodeGrad" x1="0" y1="0.5" x2="1" y2="0.5" gradientTransform="rotate(264.38 .5 .5)">
+        <stop offset="0%" stopColor="#84F6FF" />
+        <stop offset="48.79%" stopColor="#D24CFF" />
+        <stop offset="100%" stopColor="#FE9E30" />
       </linearGradient>
     </defs>
     <path d="M3.24534 12.5816C3.853 12.5426 4.18346 12.7302 4.76141 12.8814C5.18893 12.9933 5.60135 13.0745 6.04502 13.0878C6.63958 13.1028 7.23289 13.0257 7.80404 12.8593C8.16068 12.7573 8.57436 12.6039 8.93998 12.5819C9.70841 12.5357 10.6752 12.9783 11.2196 13.5113C13.1736 15.4249 12.8285 18.8245 9.64953 18.9844C9.37984 19.0113 8.78186 18.9954 8.48752 18.9948L6.28328 18.9889L4.12343 18.9898C3.60037 18.9914 3.02939 19.0125 2.51207 18.9474C-1.62004 18.4266 -0.139915 12.9684 3.24534 12.5816Z" fill={active ? "url(#wodeGrad)" : "#C8C8C8"} />
@@ -183,6 +193,89 @@ const AuthConnectionIllustration: React.FC = () => (
   </svg>
 );
 
+const confettiColors = ['#E54555', '#FF8A00', '#FFD43B', '#25B971', '#3B82F6', '#8B5CF6', '#FF5DA2'];
+
+const confettiParticles = Array.from({ length: 150 }, (_, index) => {
+  const angle = (index * 137.5 * Math.PI) / 180;
+  const distance = 160 + ((index * 37) % 230);
+  const drift = ((index % 9) - 4) * 6;
+  const endX = Math.cos(angle) * distance + drift;
+  const endY = Math.sin(angle) * distance + ((index % 5) - 2) * 8;
+  return {
+    id: index,
+    color: confettiColors[index % confettiColors.length],
+    width: index % 5 === 0 ? 5 : 4 + (index % 4),
+    height: index % 3 === 0 ? 12 : 7 + (index % 6),
+    midX: endX * 0.5,
+    midY: endY * 0.5,
+    endX,
+    endY,
+    spin: (index % 2 === 0 ? 1 : -1) * (260 + (index * 23) % 720),
+    delay: (index % 14) * 8,
+    duration: 980 + (index % 6) * 40,
+    shape: index % 6 === 0 ? 'dot' : index % 4 === 0 ? 'ribbon' : 'strip'
+  };
+});
+
+const ConfettiBurst: React.FC = () => (
+  <div className="confetti-burst-layer" aria-hidden="true">
+    {confettiParticles.map((particle) => (
+      <span
+        key={particle.id}
+        className={`confetti-piece confetti-piece-${particle.shape}`}
+        style={{
+          '--confetti-mid-x': `${particle.midX}px`,
+          '--confetti-mid-y': `${particle.midY}px`,
+          '--confetti-end-x': `${particle.endX}px`,
+          '--confetti-end-y': `${particle.endY}px`,
+          '--confetti-spin': `${particle.spin}deg`,
+          '--confetti-delay': `${particle.delay}ms`,
+          '--confetti-duration': `${particle.duration}ms`,
+          '--confetti-width': `${particle.width}px`,
+          '--confetti-height': `${particle.height}px`,
+          backgroundColor: particle.color
+        } as React.CSSProperties}
+      />
+    ))}
+  </div>
+);
+
+const ProfileMenuIcon: React.FC<{ src: string; alt: string }> = ({ src, alt }) => (
+  <img
+    src={src}
+    alt={alt}
+    className="w-[45px] h-[45px] object-contain shrink-0 select-none"
+    referrerPolicy="no-referrer"
+  />
+);
+
+const isQrFinderCell = (row: number, col: number, top: number, left: number) => {
+  const r = row - top;
+  const c = col - left;
+  if (r < 0 || c < 0 || r > 6 || c > 6) return false;
+  return r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+};
+
+const qrCells = Array.from({ length: 21 * 21 }, (_, index) => {
+  const row = Math.floor(index / 21);
+  const col = index % 21;
+  if (isQrFinderCell(row, col, 0, 0) || isQrFinderCell(row, col, 0, 14) || isQrFinderCell(row, col, 14, 0)) {
+    return true;
+  }
+  if ((row < 8 && col < 8) || (row < 8 && col > 12) || (row > 12 && col < 8)) {
+    return false;
+  }
+  return ((row * 7 + col * 11 + row * col) % 9 < 4) || ((row + col * 2) % 13 === 0);
+});
+
+const CouponQrCode: React.FC = () => (
+  <div className="grid grid-cols-[repeat(21,minmax(0,1fr))] w-[188px] h-[188px] bg-white [image-rendering:pixelated]">
+    {qrCells.map((isDark, index) => (
+      <div key={index} className={isDark ? 'bg-black' : 'bg-white'} />
+    ))}
+  </div>
+);
+
 type BenefitPackageName = '权益包一' | '权益包二' | '权益包三';
 
 const benefitPackageConfigs: Record<BenefitPackageName, {
@@ -279,6 +372,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   const [smsCode, setSmsCode] = useState('');
   const [isSmsInputActive, setIsSmsInputActive] = useState(false);
   const smsInputRef = useRef<HTMLInputElement>(null);
+  const activityScrollRef = useRef<HTMLDivElement>(null);
 
   const [timer, setTimer] = useState(26);
   const [isVerifying, setIsVerifying] = useState(false);
@@ -293,7 +387,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
   // Coupon Package Tab specific states
   const [activeFilterTab, setActiveFilterTab] = useState<'usable' | 'soon' | 'used' | 'expired'>('usable');
-  const [activeCategory, setActiveCategory] = useState<'wenlv' | 'shenghuo' | 'yule'>('shenghuo');
+  const [activeCategories, setActiveCategories] = useState<Array<'wenlv' | 'shenghuo' | 'yule'>>(['shenghuo']);
   const [couponSearchKeyword, setCouponSearchKeyword] = useState('');
   const [activeCouponVoucher, setActiveCouponVoucher] = useState<{ merchantName: string; couponName: string; code: string } | null>(null);
   const [profileModalType, setProfileModalType] = useState<'identity' | 'dataroots' | 'benefits' | 'agreement' | 'authorizations' | null>(null);
@@ -332,6 +426,11 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       return;
     }
 
+    if (activeCouponVoucher) {
+      setStatusBarTheme({ bg: '#EC3450', isDark: true });
+      return;
+    }
+
     if (showClaimSuccessModal || showFixedBenefitDetailModal) {
       // Claim success dims white page with black/60
       setStatusBarTheme({ bg: '#666666', isDark: true });
@@ -364,7 +463,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       // stage === 'details' (Solid crimson order details header block)
       setStatusBarTheme({ bg: '#E54555', isDark: true });
     }
-  }, [stage, activeSubTab, showBenefitModal, showCSModal, showClaimSuccessModal, showFixedBenefitDetailModal, profileModalType, setStatusBarTheme]);
+  }, [stage, activeSubTab, showBenefitModal, showCSModal, activeCouponVoucher, showClaimSuccessModal, showFixedBenefitDetailModal, profileModalType, setStatusBarTheme]);
 
   // Timer countdown
   useEffect(() => {
@@ -456,6 +555,23 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
     setSelectedOptions(benefitPackageConfigs[packageName].defaultOptionalSelection);
   };
 
+  const returnToActivityTop = () => {
+    setShowClaimSuccessModal(false);
+    setStage('benefits');
+    setActiveSubTab('huodong');
+    window.requestAnimationFrame(() => {
+      activityScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  };
+
+  const toggleCouponCategory = (category: 'wenlv' | 'shenghuo' | 'yule') => {
+    setActiveCategories(prev => (
+      prev.includes(category)
+        ? prev.filter(item => item !== category)
+        : [...prev, category]
+    ));
+  };
+
   const toggleSelectable = (idx: number) => {
     if (selectedOptions.includes(idx)) {
       // Allow unselecting at any time
@@ -472,6 +588,78 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   };
 
   if (stage === 'benefits') {
+    if (activeCouponVoucher) {
+      const couponDisplayCode = activeCouponVoucher.code.startsWith('CBEST') ? '4A2E-9FR5-03JE' : activeCouponVoucher.code;
+
+      return (
+        <div className="absolute inset-0 bg-white z-70 flex flex-col h-full w-full overflow-hidden text-left font-sans select-none">
+          <div
+            className="absolute inset-x-0 top-0 pointer-events-none z-0"
+            style={{
+              height: '640px',
+              background: 'linear-gradient(180deg, #EC3450 0%, #FF9083 52.1%, rgba(244, 247, 247, 0.0001) 88.64%)'
+            }}
+          />
+
+          <PageTitleHeader
+            title="优惠券详情"
+            onBack={() => setActiveCouponVoucher(null)}
+            tone="dark"
+            sticky={false}
+            border={false}
+            className="relative z-10 pb-10"
+          />
+
+          <div className="flex-1 overflow-y-auto scrollbar-none px-3 pb-10 -mt-8 space-y-4 relative z-20">
+            <section className="bg-white rounded-xl px-4 pt-4 pb-5 shadow-[0_6px_18px_rgba(15,23,42,0.03)] border border-neutral-100/70">
+              <div className="mb-4">
+                <h2 className="text-[17px] font-black text-[#1F2430] leading-none">优惠券码</h2>
+                <div className="w-6 h-[3px] rounded-full bg-[#FE7A25] mt-3 ml-7" />
+              </div>
+
+              <div className="flex flex-col items-center">
+                <div className="mt-2 mb-1">
+                  <CouponQrCode />
+                </div>
+                <p className="text-[13px] text-neutral-400 font-medium mb-2">线下扫码核销</p>
+                <div className="w-[240px] h-[43px] rounded-lg border border-neutral-200 bg-white flex items-center justify-center shadow-[inset_0_1px_1px_rgba(15,23,42,0.02)]">
+                  <span className="text-[18px] font-black tracking-wide bg-gradient-to-r from-[#FF8A55] via-[#D24CFF] to-[#3B82F6] bg-clip-text text-transparent">
+                    {couponDisplayCode}
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <section className="bg-white rounded-xl px-4 py-4 shadow-[0_6px_18px_rgba(15,23,42,0.03)] border border-neutral-100/80 space-y-5">
+              <h2 className="text-[17px] font-black text-[#1F2430] leading-none">使用说明</h2>
+
+              <div className="space-y-3 text-[16px] text-[#1F2430] leading-relaxed">
+                <div>
+                  <h3 className="font-medium mb-1">权益服务</h3>
+                  <p className="text-neutral-500 text-[15px]">·{activeCouponVoucher.couponName}</p>
+                </div>
+
+                <div>
+                  <h3 className="font-medium mb-1">服务方及联系方式</h3>
+                  <p className="text-neutral-500 text-[15px]">·百联集团(百联)，客服热线400-900-8800(服务时间09:00-21:00)</p>
+                </div>
+
+                <div>
+                  <h3 className="font-medium mb-1">发放时间</h3>
+                  <p className="text-neutral-500 text-[15px]">·2026/07/01 09:00</p>
+                </div>
+
+                <div>
+                  <h3 className="font-medium mb-1">到期时间</h3>
+                  <p className="text-neutral-500 text-[15px]">·2026/07/31 23:59</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="absolute inset-0 bg-[#FBECEC] z-55 flex flex-col h-full w-full overflow-hidden text-left font-sans select-none pb-0">
         {/* Local Toast inside benefits stage */}
@@ -486,7 +674,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
         {/* Dynamic sub-tab context switcher */}
         {activeSubTab === 'huodong' ? (
-          <div className="flex-1 overflow-y-auto scrollbar-none flex flex-col">
+          <div ref={activityScrollRef} className="flex-1 overflow-y-auto scrollbar-none flex flex-col">
             {/* Header background with football stadium banner */}
             <div className="relative w-full h-[390px] shrink-0 overflow-hidden bg-neutral-900 flex flex-col justify-end">
               <img 
@@ -569,7 +757,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                           onClick={() => setShowFixedBenefitDetailModal(true)}
                           className="text-neutral-400 hover:text-neutral-600 transition-colors cursor-pointer"
                         >
-                          <HelpCircle size={14} className="stroke-[2.5]" />
+                          <HelpCircle size={14} className="stroke-[1.6]" />
                         </button>
                       </div>
                     ))}
@@ -616,7 +804,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                               }}
                               className="text-neutral-400 hover:text-neutral-600 transition-colors"
                             >
-                              <HelpCircle size={14} className="stroke-[2.5]" />
+                              <HelpCircle size={14} className="stroke-[1.6]" />
                             </button>
                           </div>
 
@@ -688,12 +876,10 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         ) : activeSubTab === 'quanbao' ? (
           <div className="flex-1 overflow-y-auto scrollbar-none flex flex-col bg-[#FAF7F7] relative">
             {/* Header representing User Coupon package view */}
-            <div className="sticky top-0 bg-white border-b border-rose-100/10 pb-2 pt-12 px-5 text-center shrink-0 z-10 flex items-center justify-center relative">
-              <span className="font-extrabold text-neutral-800 text-[15.5px] tracking-wide">我的券包</span>
-            </div>
+            <PageTitleHeader title="我的券包" showBack={false} className="z-10" />
 
             {/* 1. Dynamic active Search bar */}
-            <div className="bg-white px-4 pt-2 pb-2 shrink-0 flex items-center">
+            <div className="bg-white px-4 pt-1.5 pb-2 shrink-0 flex items-center">
               <div className="relative flex-1">
                 <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
                 <input 
@@ -738,32 +924,32 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                       setTimeout(() => setLocalToast(null), 1500);
                     }}
                     className={`relative pb-2 px-1 transition-all duration-200 cursor-pointer ${
-                      isActive ? 'text-[#E54555] font-black scale-102' : 'text-neutral-400 font-bold hover:text-neutral-700'
+                      isActive ? 'text-[#EF549F] font-black scale-102' : 'text-neutral-400 font-bold hover:text-neutral-700'
                     }`}
                   >
                     <span>{tab.label}</span>
                     {isActive && (
-                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3.5px] w-7 rounded-full bg-gradient-to-r from-[#FF7B7B] via-[#C084FC] to-[#60A5FA]" />
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] w-5 rounded-full bg-gradient-to-r from-[#FFB3C6]/85 via-[#D8AEFF]/80 to-[#9DD9FF]/85" />
                     )}
                   </button>
                 );
               })}
             </div>
 
-            {/* 3. Horizontal category selection row (Lifestyle '生活类' is selected by default with colorful gradient) */}
+            {/* 3. Horizontal category selection row with multi-select filters */}
             <div className="bg-white py-3 px-4 flex gap-2.5 shrink-0 overflow-x-auto scrollbar-none select-none">
               {[
                 { key: 'wenlv', label: '文旅类' },
                 { key: 'shenghuo', label: '生活类' },
                 { key: 'yule', label: '娱乐类' }
               ].map((cat) => {
-                const isActive = activeCategory === cat.key;
+                const isActive = activeCategories.includes(cat.key as 'wenlv' | 'shenghuo' | 'yule');
                 return (
                   <button
                     key={cat.key}
                     type="button"
                     onClick={() => {
-                      setActiveCategory(cat.key as any);
+                      toggleCouponCategory(cat.key as 'wenlv' | 'shenghuo' | 'yule');
                     }}
                     className={`px-4.5 py-1.5 text-xs rounded-full transition-all duration-300 font-extrabold cursor-pointer active:scale-95 ${
                       isActive
@@ -829,7 +1015,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                 // Comprehensive filter logic. If status tab isn't usable/soon, we can return empty to simulate consumed lists perfectly!
                 const showsNoData = activeFilterTab !== 'usable' && activeFilterTab !== 'soon';
                 const filtered = showsNoData ? [] : ALL_COUPONS_DATA.filter((merchant) => {
-                  if (merchant.category !== activeCategory) return false;
+                  if (activeCategories.length > 0 && !activeCategories.includes(merchant.category as 'wenlv' | 'shenghuo' | 'yule')) return false;
                   if (couponSearchKeyword.trim() !== '') {
                     const kw = couponSearchKeyword.toLowerCase();
                     const shopMatch = merchant.merchantName.toLowerCase().includes(kw);
@@ -861,7 +1047,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                         type="button"
                         onClick={() => {
                           setActiveFilterTab('usable');
-                          setActiveCategory('shenghuo');
+                          setActiveCategories(['shenghuo']);
                           setCouponSearchKeyword('');
                         }}
                         className="px-6 py-2 bg-[#E54555] hover:bg-[#d03d4c] text-white font-extrabold rounded-full text-[11px] tracking-wide cursor-pointer transition-all active:scale-95 duration-150"
@@ -996,9 +1182,14 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             />
 
             {/* 1. Primary transparent header block to allow gradient transition to shine through */}
-            <div className="relative pt-12 pb-16 px-5 text-center shrink-0 z-10">
-              <span className="font-extrabold text-white text-[16.5px] tracking-widest block">我的</span>
-            </div>
+            <PageTitleHeader
+              title="我的"
+              showBack={false}
+              tone="dark"
+              sticky={false}
+              border={false}
+              className="relative z-10 pb-14"
+            />
 
             {/* 2. Floating overlapping container with negative margin */}
             <div className="px-4.5 -mt-9 pb-32 space-y-4 relative z-20 flex-1">
@@ -1054,21 +1245,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     onClick={() => setProfileModalType('identity')}
                     className="bg-[#EFF1FE] p-4.5 rounded-2xl flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-200 cursor-pointer hover:bg-[#E4E6FB] active:scale-[0.98] select-none shadow-3xs"
                   >
-                    <div className="w-[45px] h-[45px] flex items-center justify-center bg-white/70 rounded-2xl shrink-0 shadow-2xs">
-                      {/* Stylized premium ID card graphic SVG */}
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="4" y="5" width="16" height="14" rx="2.5" fill="url(#blue-passport-grad)" />
-                        <rect x="6" y="7" width="12" height="10" rx="1.5" fill="#FFFFFF" fillOpacity="0.85" />
-                        <circle cx="12" cy="11" r="2.5" fill="#5F6BF0" />
-                        <path d="M7.5 16.5C7.5 14.5 10.5 14.5 12 14.5C13.5 14.5 16.5 14.5 16.5 16.5" stroke="#5F6BF0" strokeWidth="2.2" strokeLinecap="round"/>
-                        <defs>
-                          <linearGradient id="blue-passport-grad" x1="4" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#818CF8" />
-                            <stop offset="100%" stopColor="#4F46E5" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    <ProfileMenuIcon src={profileIdentityPng} alt="数字身份" />
                     <span className="text-[13.5px] font-extrabold text-neutral-800 tracking-wide select-none">数字身份</span>
                   </div>
 
@@ -1077,19 +1254,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     onClick={() => setProfileModalType('dataroots')}
                     className="bg-[#FFF5E9] p-4.5 rounded-2xl flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-200 cursor-pointer hover:bg-[#FFEBD3] active:scale-[0.98] select-none shadow-3xs"
                   >
-                    <div className="w-[45px] h-[45px] flex items-center justify-center bg-white/70 rounded-2xl shrink-0 shadow-2xs">
-                      {/* Stylized orange directory folder SVG icon */}
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 6C3 4.89543 3.89543 4 5 4H9.5L12 6.5H19C20.1046 6.5 21 7.39543 21 8.5V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V6Z" fill="url(#folder-grad-orange)" />
-                        <path d="M5.5 3.5H12.5V6H5.5V3.5Z" fill="#FFFFFF" fillOpacity="0.85" />
-                        <defs>
-                          <linearGradient id="folder-grad-orange" x1="3" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#FB923C" />
-                            <stop offset="100%" stopColor="#EA580C" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    <ProfileMenuIcon src={profileDataRootsPng} alt="我的数根" />
                     <span className="text-[13.5px] font-extrabold text-neutral-800 tracking-wide select-none">我的数根</span>
                   </div>
 
@@ -1098,19 +1263,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     onClick={() => setProfileModalType('benefits')}
                     className="bg-[#FEF9E6] p-4.5 rounded-2xl flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-200 cursor-pointer hover:bg-[#FDF2CD] active:scale-[0.98] select-none shadow-3xs"
                   >
-                    <div className="w-[45px] h-[45px] flex items-center justify-center bg-white/70 rounded-2xl shrink-0 shadow-2xs">
-                      {/* Golden shield layout SVG */}
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L4.5 5V11.5C4.5 16.5 7.8 20.5 12 22C16.2 20.5 19.5 16.5 19.5 11.5V5L12 2Z" fill="url(#shield-gold-grad)" />
-                        <path d="M8.5 12L10.5 14L15.5 9" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        <defs>
-                          <linearGradient id="shield-gold-grad" x1="4" y1="2" x2="19.5" y2="22" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#FDE047" />
-                            <stop offset="100%" stopColor="#EAB308" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    <ProfileMenuIcon src={profileBenefitsPng} alt="我的权益" />
                     <span className="text-[13.5px] font-extrabold text-neutral-800 tracking-wide select-none">我的权益</span>
                   </div>
 
@@ -1119,23 +1272,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     onClick={() => setProfileModalType('agreement')}
                     className="bg-[#ECF5FF] p-4.5 rounded-2xl flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-200 cursor-pointer hover:bg-[#D7EAFF] active:scale-[0.98] select-none shadow-3xs"
                   >
-                    <div className="w-[45px] h-[45px] flex items-center justify-center bg-white/70 rounded-2xl shrink-0 shadow-2xs">
-                      {/* Document sheet SVG with blue ink circular badge */}
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 4C4 2.89543 4.89543 2 6 2H14L19 7V20C19 21.1046 18.1046 22 17 22H6C4.89543 22 4 21.1046 4 20V4Z" fill="url(#doc-blue-grad)" />
-                        <path d="M7 8H13" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
-                        <path d="M7 12H15" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
-                        <path d="M7 16H11" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
-                        <circle cx="16.5" cy="16.5" r="4.5" fill="#3B82F6" stroke="#FFFFFF" strokeWidth="1.2"/>
-                        <path d="M15 16.5L16 17.5L18 15.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <defs>
-                          <linearGradient id="doc-blue-grad" x1="4" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#60A5FA" />
-                            <stop offset="100%" stopColor="#2563EB" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    <ProfileMenuIcon src={profileAgreementPng} alt="服务协议" />
                     <span className="text-[13.5px] font-extrabold text-[#111827] tracking-wide select-none">服务协议</span>
                   </div>
 
@@ -1144,21 +1281,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     onClick={() => setProfileModalType('authorizations')}
                     className="bg-[#FFF5F5] p-4.5 rounded-2xl flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-200 cursor-pointer hover:bg-[#FFE5E5] active:scale-[0.98] select-none shadow-3xs"
                   >
-                    <div className="w-[45px] h-[45px] flex items-center justify-center bg-white/70 rounded-2xl shrink-0 shadow-2xs">
-                      {/* Stylized lime green avatar with circular seal SVG */}
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="9" cy="7" r="4.5" fill="url(#user-green-grad)" />
-                        <path d="M14.5 15C14.5 11.5 10.5 11.5 9 11.5C7.5 11.5 3.5 11.5 3.5 15" stroke="url(#user-green-grad)" strokeWidth="3.5" strokeLinecap="round"/>
-                        <circle cx="17" cy="15" r="5" fill="#A3E635" stroke="#FFFFFF" strokeWidth="1.2" />
-                        <path d="M15 15L16.2 16.2L18.5 13.8" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        <defs>
-                          <linearGradient id="user-green-grad" x1="4.5" y1="2.5" x2="13.5" y2="11.5" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#BEF264" />
-                            <stop offset="100%" stopColor="#65A30D" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    <ProfileMenuIcon src={profileAuthorizationPng} alt="授权管理" />
                     <span className="text-[13.5px] font-extrabold text-neutral-800 tracking-wide select-none">授权管理</span>
                   </div>
 
@@ -1171,21 +1294,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     }}
                     className="bg-[#F3EFFF] p-4.5 rounded-2xl flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-200 cursor-pointer hover:bg-[#E9E1FF] active:scale-[0.98] select-none shadow-3xs"
                   >
-                    <div className="w-[45px] h-[45px] flex items-center justify-center bg-white/70 rounded-2xl shrink-0 shadow-2xs">
-                      {/* Overlapping text bubble speech icons SVG */}
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18 10C18 14.4183 14.4183 18 10 18C8.36142 18 6.84021 17.508 5.5746 16.6625L2 17.5L3.03055 14.0049C2.38139 12.8364 2 11.4883 2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10Z" fill="url(#violet-bubble-grad)" />
-                        <path d="M14 14C14 15.1046 15.3431 16 17 16C17.6145 16 18.1849 15.8169 18.6595 15.5031L20 15.8333L19.6105 14.4752C19.8555 14.0253 20 13.5134 20 12.9583C20 11.2334 17.3137 10 14 10" fill="#C084FC" fillOpacity="0.65" />
-                        <circle cx="7" cy="10" r="1" fill="#FFFFFF" />
-                        <circle cx="13" cy="10" r="1" fill="#FFFFFF" />
-                        <defs>
-                          <linearGradient id="violet-bubble-grad" x1="2" y1="2" x2="18" y2="18" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stopColor="#C084FC" />
-                            <stop offset="100%" stopColor="#7C3AED" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    <ProfileMenuIcon src={profileSupportPng} alt="客服咨询" />
                     <span className="text-[13.5px] font-extrabold text-neutral-800 tracking-wide select-none">客服咨询</span>
                   </div>
 
@@ -1221,10 +1330,14 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             className="flex flex-col items-center gap-1 cursor-pointer select-none py-1 group active:scale-95 transition-transform"
           >
             <div className="relative">
-              <HuodongIcon active={activeSubTab === 'huodong'} />
+              {activeSubTab === 'huodong' ? (
+                <img src={huodongActiveSvg} alt="活动" className="w-[20px] h-[20px] object-contain" />
+              ) : (
+                <HuodongIcon active={false} />
+              )}
             </div>
             <span className={`text-[10px] tracking-wider transition-all duration-200 ${
-              activeSubTab === 'huodong' ? 'text-[#E54555] font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
+              activeSubTab === 'huodong' ? 'text-black/85 font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
             }`}>
               活动
             </span>
@@ -1239,10 +1352,14 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             className="flex flex-col items-center gap-1 cursor-pointer select-none py-1 group active:scale-95 transition-transform"
           >
             <div className="relative">
-              <QuanbaoSvgIcon active={activeSubTab === 'quanbao'} />
+              {activeSubTab === 'quanbao' ? (
+                <img src={quanbaoActiveSvg} alt="券包" className="w-[20px] h-[17px] object-contain" />
+              ) : (
+                <QuanbaoSvgIcon active={false} />
+              )}
             </div>
             <span className={`text-[10px] tracking-wider transition-all duration-200 ${
-              activeSubTab === 'quanbao' ? 'text-[#D946EF] font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
+              activeSubTab === 'quanbao' ? 'text-black/85 font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
             }`}>
               券包
             </span>
@@ -1257,10 +1374,14 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             className="flex flex-col items-center gap-1 cursor-pointer select-none py-1 group active:scale-95 transition-transform"
           >
             <div className="relative">
-              <WodeSvgIcon active={activeSubTab === 'wode'} />
+              {activeSubTab === 'wode' ? (
+                <img src={wodeActiveSvg} alt="我的" className="w-[17px] h-[19px] object-contain" />
+              ) : (
+                <WodeSvgIcon active={false} />
+              )}
             </div>
             <span className={`text-[10px] tracking-wider transition-all duration-205 ${
-              activeSubTab === 'wode' ? 'text-[#3B82F6] font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
+              activeSubTab === 'wode' ? 'text-black/85 font-black' : 'text-neutral-400 font-bold group-hover:text-neutral-600'
             }`}>
               我的
             </span>
@@ -1559,8 +1680,9 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
         {/* CLAIM SUCCESS DIALOG CONFIRMATION MODAL */}
         {showClaimSuccessModal && (
-          <div className="absolute inset-0 bg-black/65 z-60 flex items-center justify-center p-5 backdrop-blur-xs transition-opacity duration-300 animate-fadeIn">
-            <div className="bg-white rounded-3xl w-full max-w-[285px] px-6 pb-6 pt-[92px] text-center space-y-5 shadow-2xl relative animate-scaleUp">
+          <div className="absolute inset-0 bg-black/65 z-60 flex items-center justify-center p-5 backdrop-blur-xs transition-opacity duration-300 animate-fadeIn overflow-hidden">
+            <ConfettiBurst />
+            <div className="relative z-10 bg-white rounded-3xl w-full max-w-[285px] px-6 pb-6 pt-[92px] text-center space-y-5 shadow-2xl animate-scaleUp">
               <img
                 src={lingquChenggongPng}
                 alt="领取成功"
@@ -1569,7 +1691,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               />
 
               <div className="space-y-2">
-                <h4 className="font-black text-[15.5px] text-neutral-900 tracking-wide leading-tight">权益领取成功！</h4>
+                <h4 className="font-black text-[15.5px] text-neutral-900 tracking-wide leading-tight">恭喜你领取成功！</h4>
                 <p className="text-[11.5px] text-neutral-500 font-semibold leading-relaxed px-1">
                   您选择的{selectedBenefitPackage}已领取成功，{selectedPackageConfig.fixedBenefits.length}项固定福利及{selectedOptions.length}项自选权益优惠券已发放到您的卡包中。
                 </p>
@@ -1577,10 +1699,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <button
-                  onClick={() => {
-                    setShowClaimSuccessModal(false);
-                    setStage('details');
-                  }}
+                  onClick={returnToActivityTop}
                   className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-600 text-[11px] font-black rounded-xl active:scale-95 transition-all cursor-pointer border border-neutral-100"
                 >
                   返回详情
@@ -1591,7 +1710,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     setStage('benefits');
                     setActiveSubTab('quanbao');
                     setActiveFilterTab('usable');
-                    setActiveCategory('shenghuo');
+                    setActiveCategories(['shenghuo']);
                     setCouponSearchKeyword('');
                   }}
                   className="w-full py-2.5 bg-[#E54555] hover:bg-[#d03d4c] text-white text-[11px] font-black tracking-wide rounded-xl active:scale-95 transition-all cursor-pointer shadow-md shadow-rose-500/10"
@@ -1938,20 +2057,17 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       <div className="relative overflow-hidden bg-linear-to-b from-[#E54555] via-[#EB5B6A] to-[#F27683] px-4.5 pt-12.5 pb-10 text-white shrink-0">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_46%)] pointer-events-none" />
 
-        <div className="relative z-10 flex items-center justify-between pb-2">
-          <button 
-            type="button" 
-            onClick={() => {
-              if (nav) nav.pop();
-            }}
-            className="w-9 h-9 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center text-white transition-all cursor-pointer active:scale-95"
-            title="返回"
-          >
-            <ChevronLeft size={20} className="stroke-[2.5]" />
-          </button>
-          <h4 className="font-extrabold text-[16px] tracking-wide">订单详情</h4>
-          <div className="w-9 h-9 opacity-0"></div>
-        </div>
+        <PageTitleHeader
+          title="订单详情"
+          onBack={() => {
+            if (nav) nav.pop();
+          }}
+          tone="dark"
+          sticky={false}
+          border={false}
+          embedded
+          className="relative z-10 pb-2"
+        />
 
         <div className="relative z-10 mt-2 rounded-2xl bg-white/13 border border-white/20 p-3 shadow-[0_12px_28px_rgba(112,18,32,0.16)] backdrop-blur-md">
           <div className="flex items-center gap-2.5">

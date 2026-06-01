@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TicketEvent, MyTicket } from '../types';
+import { PageTitleHeader } from './PageTitleHeader';
 import { 
-  ChevronLeft,
   Plus,
   Minus,
   Loader2,
@@ -154,20 +154,12 @@ export const BookingView: React.FC<BookingViewProps> = ({
     <div className="absolute inset-0 bg-white z-45 flex flex-col h-full w-full overflow-hidden text-left font-sans select-none pb-0">
       
       {/* 1. TOP APP BAR */}
-      <div className="sticky top-0 bg-white border-b border-neutral-100 px-4.5 pb-3.5 pt-12 flex items-center justify-between z-30 shrink-0">
-        <button 
-          type="button" 
-          onClick={() => {
-            if (nav) nav.pop();
-          }}
-          className="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-850 transition-colors cursor-pointer active:scale-90"
-          title="返回"
-        >
-          <ChevronLeft size={20} className="stroke-[2.5]" />
-        </button>
-        <h4 className="font-extrabold text-[15px] text-neutral-900 tracking-wide">选择票档</h4>
-        <div className="w-9 h-9" aria-hidden="true" />
-      </div>
+      <PageTitleHeader
+        title="选择票档"
+        onBack={() => {
+          if (nav) nav.pop();
+        }}
+      />
 
       {/* 2. MAIN SCROLLABLE WRAPPER */}
       <div className="flex-1 overflow-y-auto scrollbar-none pb-24 text-left">
