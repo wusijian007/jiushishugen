@@ -6,6 +6,8 @@ import lingquPng from '../resources/lingqu.png';
 import lingquChenggongPng from '../resources/lingquchengggong.png';
 import baoPng from '../resources/bao.png';
 import xmxqPng from '../resources/xmxq.png';
+import imlPng from '../resources/iml.png';
+import ibailianHomePng from '../resources/ibailian.png';
 import huodongActiveSvg from '../resources/huodong01.svg';
 import quanbaoActiveSvg from '../resources/quanbao01.svg';
 import wodeActiveSvg from '../resources/wode01.svg';
@@ -397,6 +399,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   const [activeCouponVoucher, setActiveCouponVoucher] = useState<{ merchantName: string; couponName: string; code: string } | null>(null);
   const [showBailianOpenModal, setShowBailianOpenModal] = useState(false);
   const [showBailianLogin, setShowBailianLogin] = useState(false);
+  const [showBailianHome, setShowBailianHome] = useState(false);
+  const [showBailianGrantModal, setShowBailianGrantModal] = useState(false);
   const [profileModalType, setProfileModalType] = useState<'identity' | 'dataroots' | 'benefits' | 'agreement' | 'authorizations' | null>(null);
 
   useEffect(() => {
@@ -443,6 +447,15 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       return;
     }
 
+    if (showBailianHome) {
+      if (showBailianGrantModal) {
+        setStatusBarTheme({ bg: '#808080', isDark: true });
+      } else {
+        setStatusBarTheme({ bg: '#FFFFFF', isDark: false });
+      }
+      return;
+    }
+
     if (activeCouponVoucher) {
       setStatusBarTheme({ bg: '#EC3450', isDark: true });
       return;
@@ -480,7 +493,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       // stage === 'details' (Solid crimson order details header block)
       setStatusBarTheme({ bg: '#E54555', isDark: true });
     }
-  }, [stage, activeSubTab, showBenefitModal, showCSModal, activeCouponVoucher, showBailianOpenModal, showBailianLogin, showClaimSuccessModal, showFixedBenefitDetailModal, profileModalType, setStatusBarTheme]);
+  }, [stage, activeSubTab, showBenefitModal, showCSModal, activeCouponVoucher, showBailianOpenModal, showBailianLogin, showBailianHome, showBailianGrantModal, showClaimSuccessModal, showFixedBenefitDetailModal, profileModalType, setStatusBarTheme]);
 
   // Timer countdown
   useEffect(() => {
@@ -692,14 +705,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
   const renderBailianLogo = () => (
     <div className="relative w-[78px] h-[78px] rounded-full bg-white shadow-[0_12px_28px_rgba(15,23,42,0.12)] flex items-center justify-center">
-      <div className="relative w-[46px] h-[46px]">
-        <div className="absolute left-[2px] top-[3px] w-[8px] h-[31px] rounded-full bg-[#35C15E] rotate-[-14deg]" />
-        <div className="absolute left-[15px] top-[11px] w-[18px] h-[18px] rounded-full border-[7px] border-[#D91F5A] border-b-transparent border-l-transparent rotate-[28deg]" />
-        <div className="absolute left-[12px] bottom-[1px] w-[13px] h-[13px] rounded-full bg-[#1FA9E5]" />
-        <div className="absolute right-[2px] bottom-[2px] w-[13px] h-[13px] rounded-full bg-[#F2C21A]" />
-        <div className="absolute left-[2px] bottom-[3px] w-[9px] h-[9px] rounded-full bg-[#174C9E]" />
-        <div className="absolute right-[3px] top-[24px] w-[10px] h-[10px] rounded-full bg-[#F18A00]" />
-      </div>
+      <img src={imlPng} alt="i百联" className="w-[48px] h-[48px] object-contain select-none" />
     </div>
   );
 
@@ -727,15 +733,15 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           <h1 className="mt-5 text-[24px] font-semibold text-[#4A4A4A] tracking-wide">i百联</h1>
         </div>
 
-        <div className="mt-24 space-y-6">
+        <div className="mt-24 space-y-5">
           <button
             type="button"
             onClick={() => {
               setShowBailianLogin(false);
-              setLocalToast('已进入 i百联 手机号快捷登录验证');
-              setTimeout(() => setLocalToast(null), 2500);
+              setShowBailianHome(true);
+              setShowBailianGrantModal(true);
             }}
-            className="w-full h-[57px] rounded-[5px] bg-[#28C66F] text-white text-[20px] font-semibold tracking-wide shadow-[0_8px_18px_rgba(40,198,111,0.18)] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full h-[48px] rounded-[4px] bg-[#28C66F] text-white text-[17px] font-semibold tracking-wide shadow-[0_5px_12px_rgba(40,198,111,0.14)] active:scale-[0.99] transition-all cursor-pointer"
           >
             手机号快捷登录
           </button>
@@ -745,7 +751,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               setLocalToast('请使用手机号快捷登录继续');
               setTimeout(() => setLocalToast(null), 2500);
             }}
-            className="w-full h-[57px] rounded-[5px] border border-neutral-200 bg-[#F0F0F0] text-[#8A8A8A] text-[20px] font-semibold tracking-wide active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full h-[48px] rounded-[4px] border border-neutral-200 bg-[#F0F0F0] text-[#8A8A8A] text-[17px] font-semibold tracking-wide active:scale-[0.99] transition-all cursor-pointer"
           >
             其他手机号码登录
           </button>
@@ -755,10 +761,94 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         </div>
       </div>
 
-      <div className="relative z-10 flex items-center justify-center gap-2 pb-8 text-[11px] font-medium text-neutral-300">
-        <span className="w-[18px] h-[18px] rounded-[3px] border border-neutral-400 bg-white" />
+      <div className="relative z-10 flex items-center justify-center gap-2 pb-8 text-[11px] font-medium text-neutral-500">
+        <span className="w-[18px] h-[18px] rounded-[3px] bg-[#28C66F] flex items-center justify-center text-white">
+          <Check size={12} className="stroke-[2.6]" />
+        </span>
         <span>我已阅读并同意百联用户注册协议、百联隐私政策</span>
       </div>
+    </div>
+  ) : null;
+
+  const renderBailianHomePage = () => showBailianHome ? (
+    <div className="absolute inset-0 z-80 overflow-hidden bg-white select-none">
+      <img
+        src={ibailianHomePng}
+        alt="i百联首页"
+        className="block w-full h-full object-cover object-top"
+        draggable={false}
+      />
+      <button
+        type="button"
+        onClick={() => {
+          setShowBailianHome(false);
+          setShowBailianLogin(false);
+          setShowBailianOpenModal(false);
+          setShowBailianGrantModal(false);
+        }}
+        aria-label="返回券包"
+        className="absolute top-[52px] left-3 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
+      >
+        <ChevronLeft size={22} className="stroke-[2.2]" />
+      </button>
+
+      {showBailianGrantModal && (
+        <div className="absolute inset-0 z-90 flex items-center justify-center bg-black/45 px-6 animate-fadeIn">
+          <div className="relative w-full max-w-[332px] rounded-[22px] bg-white shadow-[0_20px_50px_rgba(15,23,42,0.22)] overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowBailianGrantModal(false)}
+              aria-label="关闭"
+              className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center text-neutral-500 active:scale-95 transition-all cursor-pointer"
+            >
+              <X size={18} className="stroke-[2.2]" />
+            </button>
+
+            <div className="pt-6 pb-5 px-6 text-center">
+              <h3 className="text-[17px] font-semibold text-neutral-900 tracking-wide">权益已发放到您的券包</h3>
+            </div>
+
+            <div className="px-5 pb-5 space-y-3">
+              {[
+                { title: '经典果饮免费兑换', issuer: '久事体育通过Cbest发放' },
+                { title: 'I百联100元代金券', issuer: 'I百联通过Cbest发放' },
+                { title: '免费健身卡 10次', issuer: '久事体育通过Cbest发放' },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="flex items-center gap-3 rounded-[14px] bg-[#FFF5F5] px-3 py-3"
+                >
+                  <span className="shrink-0 px-2 py-2 rounded-[8px] bg-[#FFE4D9] text-[11px] font-semibold text-[#E5644A] tracking-wide leading-tight text-center w-[44px]">
+                    免费<br />兑换
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[14px] font-semibold text-neutral-900 truncate">{item.title}</p>
+                    <p className="text-[11px] font-medium text-[#E54555] mt-0.5">后天23:59过期</p>
+                    <p className="text-[11px] font-medium text-neutral-400 mt-0.5 truncate">{item.issuer}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="px-5 pb-5 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowBailianGrantModal(false)}
+                className="flex-1 h-[42px] rounded-full bg-[#F0F0F0] text-[15px] font-semibold text-neutral-700 active:scale-[0.98] transition-all cursor-pointer"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowBailianGrantModal(false)}
+                className="flex-1 h-[42px] rounded-full bg-[#E54555] text-[15px] font-semibold text-white shadow-[0_5px_12px_rgba(229,69,85,0.18)] active:scale-[0.98] transition-all cursor-pointer"
+              >
+                去使用
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   ) : null;
 
@@ -2025,6 +2115,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         )}
         {renderBailianOpenModal()}
         {renderBailianLoginPage()}
+        {renderBailianHomePage()}
         {renderBenefitAuthModal()}
       </div>
     );
