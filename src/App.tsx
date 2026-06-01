@@ -376,105 +376,10 @@ export default function App() {
           )}
 
           {/* ======================================================== */}
-          {/* VIEW TAB B: MEMBER & BENEFITS PAGE (NFC Flip-card) */}
+          {/* VIEW TAB B: MEMBER PAGE */}
           {/* ======================================================== */}
           {activeTab === 'member' && (
-            <div className="flex-1 overflow-y-auto bg-[#FAF9F6] px-4.5 pt-16 pb-22 text-left">
-              <h2 className="text-xl font-black text-neutral-800 tracking-tight flex items-center gap-1.5 pt-1">
-                <Crown size={19} className="text-amber-500 fill-amber-500/20" />
-                莓塔俱乐部 会员专区
-              </h2>
-              <p className="text-[10px] text-neutral-400 mt-0.5">尊享赛事优先购票、返币比例等定制化尊爵权属</p>
-
-              {/* CARD PREVIEW WINDOW WITH ROTATING/FLIP NFC EFFECT */}
-              <div className="pt-5.5 pb-4">
-                <div className="relative h-[190px] w-full rounded-2xl bg-gradient-to-tr from-[#1A1E29] via-[#2F3545] to-[#12141C] p-5 shadow-xl text-white flex flex-col justify-between border border-white/10 group cursor-pointer active:scale-98 transition-all overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
-                  
-                  {/* Card head logo */}
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <span className="text-[9.5px] font-black uppercase tracking-widest text-amber-400 block">META TICKET CLUB</span>
-                      <span className="text-[13px] font-extrabold text-white mt-1 block">莓塔黑金贵宾卡</span>
-                    </div>
-                    <div className="w-8.5 h-8.5 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-amber-400">
-                      <Crown size={15} />
-                    </div>
-                  </div>
-
-                  {/* Virtual card parameters */}
-                  <div>
-                    <p className="text-[9px] text-[#A0A5B5] tracking-widest uppercase">Member Account Code</p>
-                    <p className="text-[15px] font-mono font-bold tracking-widest text-[#F2F4F7] mt-0.5">MET-9842-8857-CR</p>
-                    <div className="flex justify-between items-center mt-3 pt-2.5 border-t border-white/5 text-[9px] text-neutral-300">
-                      <span>已累计尊贵观赛: 14 场</span>
-                      <span className="font-extrabold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        NFC 闸机验证就绪
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Points status block */}
-              <div className="grid grid-cols-2 gap-3.5 pt-1.5 mb-5">
-                <div className="bg-white rounded-xl p-3.5 border border-slate-200/50 shadow-xs">
-                  <span className="text-[9.5px] text-neutral-400 font-extrabold uppercase block tracking-wider">我的莓币余额</span>
-                  <div className="flex items-baseline gap-1 mt-1 text-rose-500 font-extrabold font-mono text-xl">
-                    <span>{loyaltyPoints}</span>
-                    <span className="text-[9.5px] font-sans text-neutral-400 font-bold">莓币</span>
-                  </div>
-                </div>
-                <div className="bg-white rounded-xl p-3.5 border border-slate-200/50 shadow-xs flex flex-col justify-between">
-                  <span className="text-[9.5px] text-neutral-400 font-extrabold uppercase block tracking-wider">专属会员星阶</span>
-                  <span className="text-[11.5px] font-black text-amber-600 tracking-wide mt-1 animate-pulse">
-                    🏆 Level 4 资深发烧友
-                  </span>
-                </div>
-              </div>
-
-              {/* Club Rewards Lists */}
-              <div className="space-y-4 pt-1">
-                <h4 className="text-xs font-extrabold text-[#111111] tracking-wider uppercase">专属优选推荐特权</h4>
-                
-                {/* Reward list item 1 */}
-                <div className="bg-white rounded-xl p-3.5 border border-slate-100 flex justify-between items-center shadow-xs">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 shrink-0">
-                      <Crown size={15} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-extrabold text-neutral-800">CBA/中超主场赛事优先订票权</p>
-                      <p className="text-[9.5px] text-neutral-400 mt-0.5">提前2小时解锁内部官方特约售卖通道</p>
-                    </div>
-                  </div>
-                  <span className="text-[9.5px] font-black text-[#10B981] uppercase tracking-wider bg-emerald-50 px-2 py-1 rounded">已激活</span>
-                </div>
-
-                {/* Reward list item 2 */}
-                <div className="bg-white rounded-xl p-3.5 border border-slate-100 flex justify-between items-center shadow-xs">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 shrink-0">
-                      <Sparkles size={14} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-extrabold text-neutral-800">国风剧院《宋韵明风》折扣券</p>
-                      <p className="text-[9.5px] text-neutral-400 mt-0.5">立减 ¥50 优惠购买中轴好座</p>
-                    </div>
-                  </div>
-                  <button 
-                    onClick={() => {
-                      setShowMemberCouponModal(true);
-                      showToast('正载入该演出的详细兑换界面');
-                    }}
-                    className="px-3 py-1.5 bg-purple-600 text-white rounded-lg text-[9.5px] font-bold active:scale-95 cursor-pointer"
-                  >
-                    去领券
-                  </button>
-                </div>
-              </div>
-            </div>
+            <div className="flex-1 bg-[#FAF9F6] pt-16 pb-22" />
           )}
 
           {/* ======================================================== */}

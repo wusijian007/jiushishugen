@@ -4,6 +4,7 @@ import { PageTitleHeader } from './PageTitleHeader';
 import huodongBannerPng from '../resources/huodongbanner.png';
 import lingquPng from '../resources/lingqu.png';
 import lingquChenggongPng from '../resources/lingquchengggong.png';
+import baoPng from '../resources/bao.png';
 import huodongActiveSvg from '../resources/huodong01.svg';
 import quanbaoActiveSvg from '../resources/quanbao01.svg';
 import wodeActiveSvg from '../resources/wode01.svg';
@@ -708,18 +709,18 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             <div className="px-4.5 -mt-4 pb-32 space-y-4 relative z-20 flex-1">
             
               {/* Main Container Card */}
-              <div className="bg-white rounded-3xl p-5 shadow-[0_4px_24px_rgba(229,69,85,0.06)] border border-rose-100/40 space-y-5 text-left">
+              <div className="bg-white rounded-3xl px-5 pt-4 pb-5 shadow-[0_4px_24px_rgba(229,69,85,0.06)] border border-rose-100/40 space-y-5 text-left">
                 
                 {/* Action Duration Header */}
-                <div className="text-center pb-3 border-b border-rose-100/60 flex flex-col items-center">
-                  <span className="text-[14px] font-extrabold text-neutral-805 tracking-wide">
+                <div className="text-center pb-4 border-b border-rose-100/60 flex flex-col items-center">
+                  <span className="text-[15px] font-extrabold text-neutral-805 tracking-wide">
                     领取时间 2026年7月1日–7月31日
                   </span>
                 </div>
 
                 {/* User benefit package selector */}
-                <div className="space-y-3">
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="space-y-3" style={{ marginTop: 4 }}>
+                  <div className="grid grid-cols-3 gap-2 pt-2 overflow-visible">
                     {(['权益包一', '权益包二', '权益包三'] as const).map((packageName) => {
                       const isSelected = selectedBenefitPackage === packageName;
                       const packageConfig = benefitPackageConfigs[packageName];
@@ -728,14 +729,22 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                           key={packageName}
                           type="button"
                           onClick={() => handleBenefitPackageChange(packageName)}
-                          className={`h-[50px] rounded-2xl border-[1.5px] text-[12px] font-black transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-0.5 ${
+                          className={`relative h-[50px] rounded-2xl border-[1.5px] text-[12px] font-black transition-all active:scale-[0.98] flex flex-col items-center justify-center gap-0.5 overflow-visible ${
                             isSelected
-                              ? 'border-[#E54555] bg-[#FFF2F3] text-[#E54555] shadow-xs shadow-rose-500/10'
+                              ? 'border-[#E54555] bg-[#E54555] text-white shadow-xs shadow-rose-500/20'
                               : 'border-neutral-200/80 bg-white text-neutral-600 hover:border-neutral-300'
                           }`}
                         >
-                          <span>{packageName}</span>
-                          <span className={`text-[8px] font-extrabold ${isSelected ? 'text-rose-400' : 'text-neutral-400'}`}>
+                          {isSelected && (
+                            <img
+                              src={baoPng}
+                              alt=""
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-[14px] left-1/2 h-[22px] w-[32px] -translate-x-1/2 object-contain select-none"
+                            />
+                          )}
+                          <span className={isSelected ? 'text-white' : ''}>{packageName}</span>
+                          <span className={`text-[8px] font-extrabold ${isSelected ? 'text-white' : 'text-neutral-400'}`}>
                             {packageConfig.tag}
                           </span>
                         </button>
