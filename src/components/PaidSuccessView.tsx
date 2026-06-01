@@ -5,6 +5,7 @@ import huodongBannerPng from '../resources/huodongbanner.png';
 import lingquPng from '../resources/lingqu.png';
 import lingquChenggongPng from '../resources/lingquchengggong.png';
 import baoPng from '../resources/bao.png';
+import xmxqPng from '../resources/xmxq.png';
 import huodongActiveSvg from '../resources/huodong01.svg';
 import quanbaoActiveSvg from '../resources/quanbao01.svg';
 import wodeActiveSvg from '../resources/wode01.svg';
@@ -1210,7 +1211,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                 {/* User detailed avatar block */}
                 <div className="flex items-center gap-3 pb-3.5 border-b border-neutral-100/70">
                   {/* Rounded avatar representing cute doll character Toy Duck wearing red bow hat */}
-                  <div className="w-[56px] h-[56px] rounded-full border border-neutral-100 overflow-hidden shrink-0 shadow-xs bg-neutral-50 relative">
+                  <div className="w-[66px] h-[66px] rounded-full border border-neutral-100 overflow-hidden shrink-0 shadow-xs bg-neutral-50 relative">
                     <img
                       src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=150"
                       alt="达可小丫"
@@ -2106,9 +2107,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           <div className="flex gap-4 items-start pb-4 border-b border-neutral-100/60">
             <div className="w-[85px] h-[115px] rounded-lg overflow-hidden shrink-0 border border-neutral-100 shadow-sm bg-neutral-900">
               <img 
-                src={event.image} 
+                src={xmxqPng} 
                 alt={event.title}
-                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
             </div>

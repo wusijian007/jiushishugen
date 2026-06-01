@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TicketEvent } from '../types';
 import { PageTitleHeader } from './PageTitleHeader';
+import xmxqPng from '../resources/xmxq.png';
 import { 
   MapPin, 
   Check, 
@@ -75,9 +76,8 @@ export const ProjectDetailsView: React.FC<ProjectDetailsViewProps> = ({
         <div className="px-4.5 pt-4 pb-5 flex gap-4">
           <div className="w-[100px] h-[135px] rounded-xl overflow-hidden shadow-md shrink-0 bg-neutral-900 border border-neutral-100">
             <img 
-              src={event.image} 
+              src={xmxqPng} 
               alt={event.title}
-              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
