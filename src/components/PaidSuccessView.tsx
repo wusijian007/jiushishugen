@@ -368,6 +368,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 }) => {
   const [showBenefitModal, setShowBenefitModal] = useState(false);
   const [benefitClaimed, setBenefitClaimed] = useState(false);
+  const [pendingBenefitClaim, setPendingBenefitClaim] = useState(false);
   const [showCSModal, setShowCSModal] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState<'huodong' | 'quanbao' | 'wode'>('huodong');
 
@@ -394,6 +395,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
   const [activeCategories, setActiveCategories] = useState<Array<'wenlv' | 'shenghuo' | 'yule'>>(['shenghuo']);
   const [couponSearchKeyword, setCouponSearchKeyword] = useState('');
   const [activeCouponVoucher, setActiveCouponVoucher] = useState<{ merchantName: string; couponName: string; code: string } | null>(null);
+  const [showBailianOpenModal, setShowBailianOpenModal] = useState(false);
+  const [showBailianLogin, setShowBailianLogin] = useState(false);
   const [profileModalType, setProfileModalType] = useState<'identity' | 'dataroots' | 'benefits' | 'agreement' | 'authorizations' | null>(null);
 
   useEffect(() => {
@@ -426,6 +429,16 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
 
     if (showCSModal) {
       // Customer Service sub-page (full-screen white)
+      setStatusBarTheme({ bg: '#FFFFFF', isDark: false });
+      return;
+    }
+
+    if (showBailianOpenModal) {
+      setStatusBarTheme({ bg: '#808080', isDark: true });
+      return;
+    }
+
+    if (showBailianLogin) {
       setStatusBarTheme({ bg: '#FFFFFF', isDark: false });
       return;
     }
@@ -467,7 +480,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       // stage === 'details' (Solid crimson order details header block)
       setStatusBarTheme({ bg: '#E54555', isDark: true });
     }
-  }, [stage, activeSubTab, showBenefitModal, showCSModal, activeCouponVoucher, showClaimSuccessModal, showFixedBenefitDetailModal, profileModalType, setStatusBarTheme]);
+  }, [stage, activeSubTab, showBenefitModal, showCSModal, activeCouponVoucher, showBailianOpenModal, showBailianLogin, showClaimSuccessModal, showFixedBenefitDetailModal, profileModalType, setStatusBarTheme]);
 
   // Timer countdown
   useEffect(() => {
@@ -493,12 +506,18 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         setIsVerifying(false);
         setStage('benefits');
         setSmsCode('');
-        setLocalToast('🎉 授权并登录成功！');
-        setTimeout(() => setLocalToast(null), 2500);
+        if (pendingBenefitClaim) {
+          setPendingBenefitClaim(false);
+          setBenefitClaimed(true);
+          setShowClaimSuccessModal(true);
+        } else {
+          setLocalToast('🎉 授权并登录成功！');
+          setTimeout(() => setLocalToast(null), 2500);
+        }
       }, 1000);
       return () => clearTimeout(delay);
     }
-  }, [smsCode, isAgreed]);
+  }, [smsCode, isAgreed, pendingBenefitClaim]);
 
   // Trigger modal "resend countdown" reset
   const handleResend = () => {
@@ -591,8 +610,163 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
     }
   };
 
+  const renderBenefitAuthModal = () => showBenefitModal ? (
+    <div className="absolute inset-0 bg-black/65 z-50 flex items-center justify-center p-5 backdrop-blur-xs transition-opacity duration-300">
+      <div className="bg-white rounded-3xl w-full max-w-[285px] p-6 text-center space-y-4 shadow-2xl relative animate-scaleUp">
+        
+        <button 
+          onClick={() => {
+            setShowBenefitModal(false);
+            setPendingBenefitClaim(false);
+          }}
+          className="absolute top-4 right-4 w-6 h-6 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-500 flex items-center justify-center transition-all cursor-pointer active:scale-90"
+          title="关闭"
+        >
+          <X size={11} />
+        </button>
+
+        <AuthConnectionIllustration />
+
+        <div className="space-y-1.5 pt-1.5">
+          <h4 className="font-extrabold text-[15px] text-neutral-900 tracking-wide">授权登录Cbest</h4>
+          <p className="text-[11.5px] text-neutral-500 font-semibold leading-relaxed px-2">
+            需要先授权登录才能领取权益
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          <button
+            onClick={() => {
+              setShowBenefitModal(false);
+              setPendingBenefitClaim(false);
+            }}
+            className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-205 text-neutral-600 text-[11px] font-black rounded-xl active:scale-95 transition-all cursor-pointer border border-neutral-200/40"
+          >
+            取消
+          </button>
+          <button
+            onClick={() => {
+              setStage('authorize');
+              setShowBenefitModal(false);
+            }}
+            className="w-full py-2.5 bg-[#E54555] hover:bg-[#d03d4c] text-white text-[11px] font-black tracking-wide rounded-xl active:scale-95 transition-all cursor-pointer shadow-md shadow-rose-500/10"
+          >
+            去授权
+          </button>
+        </div>
+
+      </div>
+    </div>
+  ) : null;
+
+  const renderBailianOpenModal = () => showBailianOpenModal ? (
+    <div className="absolute inset-0 z-70 flex items-center justify-center bg-black/35 px-8 backdrop-blur-[1px] animate-fadeIn">
+      <div className="w-full max-w-[282px] overflow-hidden rounded-[18px] bg-white shadow-[0_18px_46px_rgba(15,23,42,0.18)] border border-neutral-200/80 text-center">
+        <div className="px-5 py-8">
+          <p className="text-[16px] font-medium text-[#111827] tracking-wide">
+            即将打开 “i百联” 小程序
+          </p>
+        </div>
+        <div className="grid grid-cols-2 border-t border-neutral-200">
+          <button
+            type="button"
+            onClick={() => setShowBailianOpenModal(false)}
+            className="h-[50px] border-r border-neutral-200 text-[16px] font-medium text-[#111827] active:bg-neutral-100 transition-colors cursor-pointer"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowBailianOpenModal(false);
+              setShowBailianLogin(true);
+            }}
+            className="h-[50px] text-[16px] font-medium text-[#007AFF] active:bg-blue-50 transition-colors cursor-pointer"
+          >
+            允许
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+  const renderBailianLogo = () => (
+    <div className="relative w-[78px] h-[78px] rounded-full bg-white shadow-[0_12px_28px_rgba(15,23,42,0.12)] flex items-center justify-center">
+      <div className="relative w-[46px] h-[46px]">
+        <div className="absolute left-[2px] top-[3px] w-[8px] h-[31px] rounded-full bg-[#35C15E] rotate-[-14deg]" />
+        <div className="absolute left-[15px] top-[11px] w-[18px] h-[18px] rounded-full border-[7px] border-[#D91F5A] border-b-transparent border-l-transparent rotate-[28deg]" />
+        <div className="absolute left-[12px] bottom-[1px] w-[13px] h-[13px] rounded-full bg-[#1FA9E5]" />
+        <div className="absolute right-[2px] bottom-[2px] w-[13px] h-[13px] rounded-full bg-[#F2C21A]" />
+        <div className="absolute left-[2px] bottom-[3px] w-[9px] h-[9px] rounded-full bg-[#174C9E]" />
+        <div className="absolute right-[3px] top-[24px] w-[10px] h-[10px] rounded-full bg-[#F18A00]" />
+      </div>
+    </div>
+  );
+
+  const renderBailianLoginPage = () => showBailianLogin ? (
+    <div className="absolute inset-0 z-80 flex flex-col overflow-hidden bg-white text-left font-sans select-none">
+      <div className="absolute left-[-68px] top-[80px] w-[132px] h-[132px] rounded-full bg-gradient-to-br from-[#FFE7EB] to-transparent opacity-80" />
+      <div className="absolute right-[-58px] top-[98px] w-[126px] h-[126px] rounded-full bg-gradient-to-bl from-[#FFE7EB] to-transparent opacity-80" />
+      <div className="absolute left-[-36px] top-[308px] w-[72px] h-[72px] rounded-full bg-gradient-to-br from-[#FFE7EB] to-transparent opacity-70" />
+      <div className="absolute right-[-26px] top-[334px] w-[84px] h-[34px] rounded-full bg-[#FFE8EC]/80 rotate-45" />
+      <div className="absolute left-[56px] top-[128px] w-6 h-6 rounded-full bg-[#FFC8D5]/80 blur-[1px]" />
+      <div className="absolute right-[63px] top-[188px] w-4 h-4 rounded-full bg-[#FF95AD]/90" />
+      <div className="absolute left-[30px] top-[228px] w-2.5 h-2.5 rounded-full bg-[#FFC2CF]" />
+
+      <PageTitleHeader
+        title="登录"
+        onBack={() => setShowBailianLogin(false)}
+        sticky={false}
+        border={false}
+        className="relative z-10"
+      />
+
+      <div className="relative z-10 flex-1 px-8 pt-20">
+        <div className="flex flex-col items-center">
+          {renderBailianLogo()}
+          <h1 className="mt-5 text-[24px] font-semibold text-[#4A4A4A] tracking-wide">i百联</h1>
+        </div>
+
+        <div className="mt-24 space-y-6">
+          <button
+            type="button"
+            onClick={() => {
+              setShowBailianLogin(false);
+              setLocalToast('已进入 i百联 手机号快捷登录验证');
+              setTimeout(() => setLocalToast(null), 2500);
+            }}
+            className="w-full h-[57px] rounded-[5px] bg-[#28C66F] text-white text-[20px] font-semibold tracking-wide shadow-[0_8px_18px_rgba(40,198,111,0.18)] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            手机号快捷登录
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setLocalToast('请使用手机号快捷登录继续');
+              setTimeout(() => setLocalToast(null), 2500);
+            }}
+            className="w-full h-[57px] rounded-[5px] border border-neutral-200 bg-[#F0F0F0] text-[#8A8A8A] text-[20px] font-semibold tracking-wide active:scale-[0.99] transition-all cursor-pointer"
+          >
+            其他手机号码登录
+          </button>
+          <p className="text-center text-[13px] font-medium text-neutral-300">
+            未注册的手机号码验证后自动创建百联通账号
+          </p>
+        </div>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-center gap-2 pb-8 text-[11px] font-medium text-neutral-300">
+        <span className="w-[18px] h-[18px] rounded-[3px] border border-neutral-400 bg-white" />
+        <span>我已阅读并同意百联用户注册协议、百联隐私政策</span>
+      </div>
+    </div>
+  ) : null;
+
+  const legacyCouponVoucherFlowEnabled = Boolean(false);
+
   if (stage === 'benefits') {
-    if (activeCouponVoucher) {
+    // Legacy "权益核销码" page is disabled. Coupon actions now request opening the i百联 mini program.
+    if (legacyCouponVoucherFlowEnabled && activeCouponVoucher) {
       const couponDisplayCode = activeCouponVoucher.code.startsWith('CBEST') ? '4A2E-9FR5-03JE' : activeCouponVoucher.code;
 
       return (
@@ -854,8 +1028,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                       setTimeout(() => setLocalToast(null), 2500);
                       return;
                     }
-                    setBenefitClaimed(true);
-                    setShowClaimSuccessModal(true);
+                    setPendingBenefitClaim(true);
+                    setShowBenefitModal(true);
                   }}
                   className="w-full py-4 rounded-2xl bg-[#E54555] hover:bg-[#d03d4c] active:scale-97 transition-all text-white text-[15px] font-black tracking-widest text-center shadow-lg shadow-rose-500/10 cursor-pointer"
                 >
@@ -982,19 +1156,19 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                   {
                     id: 'heytea-hengshan',
                     category: 'shenghuo',
-                    merchantName: '喜茶 (徐家汇衡山路店)',
+                    merchantName: 'i百联 (徐家汇衡山路店)',
                     address: '徐家汇衡山路8899弄1号楼',
                     icon: '🍹',
                     coupons: [
-                      { id: 'h1', title: '经典果饮免费兑换', tag: '免费兑换', duration: '后天23:59过期', code: 'CBEST-9921-XJH' },
-                      { id: 'h2', title: '经典果饮免费兑换', tag: '免费兑换', duration: '后天23:59过期', code: 'CBEST-9922-XJH' },
-                      { id: 'h3', title: '经典果饮免费兑换', tag: '免费兑换', duration: '后天23:59过期', code: 'CBEST-9923-XJH' }
+                      { id: 'h1', title: '经典果饮免费兑换', tag: '免费兑换', duration: '后天23:59过期', code: 'CBEST-9921-XJH', actionLabel: '去激活' },
+                      { id: 'h2', title: '经典果饮免费兑换', tag: '免费兑换', duration: '后天23:59过期', code: 'CBEST-9922-XJH', actionLabel: '去使用' },
+                      { id: 'h3', title: '经典果饮免费兑换', tag: '免费兑换', duration: '后天23:59过期', code: 'CBEST-9923-XJH', actionLabel: '去激活' }
                     ]
                   },
                   {
                     id: 'heytea-xujiahui',
                     category: 'shenghuo',
-                    merchantName: '喜茶 (徐家汇店)',
+                    merchantName: 'i百联 (徐家汇店)',
                     address: '徐家汇衡山路8899弄1号楼',
                     icon: '🍹',
                     coupons: [
@@ -1004,7 +1178,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                   {
                     id: 'yule-1',
                     category: 'yule',
-                    merchantName: '星影国际影城 (久事徐家汇店)',
+                    merchantName: 'i百联国际影城 (久事徐家汇店)',
                     address: '徐汇区肇嘉浜路1111号',
                     icon: '🍿',
                     coupons: [
@@ -1014,7 +1188,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                   {
                     id: 'wenlv-1',
                     category: 'wenlv',
-                    merchantName: '上海博物馆历代特展',
+                    merchantName: 'i百联上海博物馆历代特展',
                     address: '黄浦区人民大道201号',
                     icon: '🏛️',
                     coupons: [
@@ -1124,15 +1298,11 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                           <button
                             type="button"
                             onClick={() => {
-                              setActiveCouponVoucher({
-                                merchantName: merchant.merchantName,
-                                couponName: coupon.title,
-                                code: coupon.code
-                              });
+                              setShowBailianOpenModal(true);
                             }}
                             className="bg-[#E54555] hover:bg-[#d03d4c] active:scale-95 transition-all text-white text-[11px] font-black px-4 py-2 rounded-full cursor-pointer shrink-0 select-none border-0 shadow-sm shadow-rose-550/10"
                           >
-                            去使用
+                            {coupon.actionLabel || '去使用'}
                           </button>
                         </div>
                       ))}
@@ -1488,7 +1658,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     {[
                       { label: '元身份登记存储区', p: '浦江数链公共节点', size: '128 B' },
                       { label: '久事观赛历史事务记录', p: '主办方分布式机房', size: '256 B' },
-                      { label: '喜茶联动消费数根', p: '本地加密区与商户节点', size: '512 B' },
+                      { label: 'i百联联动消费数根', p: '本地加密区与商户节点', size: '512 B' },
                       { label: '上海博物馆特许身份认证', p: '文旅联动数根节点', size: '192 B' }
                     ].map((node, i) => (
                       <div key={i} className="bg-[#FAF8F8] border border-neutral-100 p-2.5 rounded-xl flex items-center justify-between text-xs">
@@ -1541,7 +1711,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                   <div className="space-y-3.5 text-left">
                     {[
                       { title: '🟢 快速看台绿色通道', d: '免除体育场常规检票排队，享专用通道快速入座观赏。' },
-                      { title: '🍹 餐饮及喜茶优先核销', d: '专属券包内含免费兑换特权，享尊享调配及自取服务。' },
+                      { title: '🍹 餐饮及i百联优先核销', d: '专属券包内含免费兑换特权，享尊享调配及自取服务。' },
                       { title: '🏛️ 上博文旅特展预约特许', d: '尊享早鸟名额直接登记，无需抽签排队。' }
                     ].map((item, i) => (
                       <div key={i} className="border-l-2 border-amber-400 pl-3.5 space-y-0.5">
@@ -1613,7 +1783,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                   <div className="space-y-2 max-h-[180px] overflow-y-auto scrollbar-none pr-1">
                     {[
                       { name: '上海久事体育发展集团有限公司', scope: '核验赛事VIP看台优先检票资格' },
-                      { name: '喜茶 (徐家汇衡山路及联名店)', scope: '模拟核销果饮贵宾兑换卡券' },
+                      { name: 'i百联 (徐家汇衡山路及联名店)', scope: '模拟核销果饮贵宾兑换卡券' },
                       { name: '上海博物馆展务组织组', scope: '验证贵宾专属预约通道人员' },
                       { name: '申迪控股集团有限公司', scope: '验证景区看台活动资格' }
                     ].map((agency, idx) => (
@@ -1853,6 +2023,9 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
             </div>
           </div>
         )}
+        {renderBailianOpenModal()}
+        {renderBailianLoginPage()}
+        {renderBenefitAuthModal()}
       </div>
     );
   }
@@ -1876,6 +2049,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
               type="button"
               onClick={() => {
                 setStage('details');
+                setPendingBenefitClaim(false);
                 setSmsCode('');
               }}
               className="w-9 h-9 rounded-full hover:bg-neutral-55 flex items-center justify-start text-neutral-800 transition-all cursor-pointer active:scale-95"
@@ -2197,17 +2371,18 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
         <button
           type="button"
           onClick={() => {
-            if (benefitClaimed) {
-              onViewTickets();
-            } else {
-              setShowBenefitModal(true);
-            }
+            setStage('benefits');
+            setActiveSubTab('huodong');
+            setPendingBenefitClaim(false);
+            window.requestAnimationFrame(() => {
+              activityScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+            });
           }}
           className="block w-full rounded-2xl overflow-hidden shadow-md cursor-pointer active:scale-[0.99] transition-transform bg-white"
         >
           <img
             src={lingquPng}
-            alt={benefitClaimed ? '已领取，查看我的票券凭证' : '点击领取赛事福利'}
+            alt={benefitClaimed ? '已领取，查看Cbest活动页' : '点击查看Cbest活动页'}
             className="block w-full h-auto"
             referrerPolicy="no-referrer"
           />
@@ -2216,48 +2391,7 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
       </div>
 
       {/* BENEFIT CLAIM INTERACTIVE DIALOG MODAL WITH LOGIN AUTHENTICATION */}
-      {showBenefitModal && (
-        <div className="absolute inset-0 bg-black/65 z-50 flex items-center justify-center p-5 backdrop-blur-xs transition-opacity duration-300">
-          <div className="bg-white rounded-3xl w-full max-w-[285px] p-6 text-center space-y-4 shadow-2xl relative animate-scaleUp">
-            
-            <button 
-              onClick={() => setShowBenefitModal(false)}
-              className="absolute top-4 right-4 w-6 h-6 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-500 flex items-center justify-center transition-all cursor-pointer active:scale-90"
-              title="关闭"
-            >
-              <X size={11} />
-            </button>
-
-            <AuthConnectionIllustration />
-
-            <div className="space-y-1.5 pt-1.5">
-              <h4 className="font-extrabold text-[15px] text-neutral-900 tracking-wide">授权登录Cbest</h4>
-              <p className="text-[11.5px] text-neutral-500 font-semibold leading-relaxed px-2">
-                需要先授权登录才能参加活动
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <button
-                onClick={() => setShowBenefitModal(false)}
-                className="w-full py-2.5 bg-neutral-100 hover:bg-neutral-205 text-neutral-600 text-[11px] font-black rounded-xl active:scale-95 transition-all cursor-pointer border border-neutral-200/40"
-              >
-                取消
-              </button>
-              <button
-                onClick={() => {
-                  setStage('authorize');
-                  setShowBenefitModal(false);
-                }}
-                className="w-full py-2.5 bg-[#E54555] hover:bg-[#d03d4c] text-white text-[11px] font-black tracking-wide rounded-xl active:scale-95 transition-all cursor-pointer shadow-md shadow-rose-500/10"
-              >
-                去授权
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
+      {renderBenefitAuthModal()}
 
       {/* CUSTOMER SERVICE SECONDARY SUB-PAGE (二级页面) */}
       {showCSModal && (
