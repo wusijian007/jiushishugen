@@ -931,8 +931,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                 </div>
 
                 {/* User benefit package selector */}
-                <div className="space-y-3" style={{ marginTop: 4 }}>
-                  <div className="grid grid-cols-3 gap-2 pt-2 overflow-visible">
+                <div className="space-y-3" style={{ marginTop: 0 }}>
+                  <div className="grid grid-cols-3 gap-2 pt-0 overflow-visible">
                     {(['权益包一', '权益包二', '权益包三'] as const).map((packageName) => {
                       const isSelected = selectedBenefitPackage === packageName;
                       const packageConfig = benefitPackageConfigs[packageName];
@@ -1290,8 +1290,8 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
                     
                     {/* Card Merchant Header Info exactly modeled from Image 2 */}
                     <div className="flex items-center gap-2.5 pb-2 border-b border-neutral-100">
-                      <div className="w-[30px] h-[30px] rounded-full bg-neutral-100 flex items-center justify-center shrink-0">
-                        <span className="text-[16px]">{merchant.icon}</span>
+                      <div className="w-[30px] h-[30px] rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
+                        <img src={imlPng} alt="i百联" className="w-full h-full object-contain select-none" />
                       </div>
                       <span className="font-black text-[14px] text-neutral-800 tracking-tight leading-none">
                         {merchant.merchantName}
@@ -2042,14 +2042,14 @@ export const PaidSuccessView: React.FC<PaidSuccessViewProps> = ({
           
           <div className="space-y-4 pt-1">
             <h3 className="text-[14px] font-semibold text-[#1F2024]">
-              授权使用您的“久事体育”账号登录Cbest
+              授权使用您的“久事体育”账号（158****1031）登录Cbest
             </h3>
-            
+
             <div className="w-full h-[0.5px] bg-[#EBEBEB]" />
-            
+
             <div className="text-[11.5px] text-[#868C96] leading-relaxed relative pl-3.5 pr-2 font-medium">
               <span className="absolute left-0 text-[#868C96] font-bold">·</span>
-              若您的“久事体育”账号未绑定“Cbest”账号，将使用您的账号158****1031为您注册Cbest
+              若Cbest未注册，将自动注册；同时授权“上海久事智慧体育有限公司”为您发放数字存根
             </div>
           </div>
 
